@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>成都 · 九寨沟 5日舒心行程 (12/16-12/20)</title>
-  <!-- 加载 Tailwind CSS -->
+  <title>CDC-trip · 成都 & 九寨沟双人旅行记录簿 (2026/12/16-12/20)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 加载 Google Fonts Inter & Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -18,11 +16,15 @@
             sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            brand: {
+            journal: {
+              bg: '#FAF7F2',
+              card: '#FFFFFF',
+              ink: '#1E293B',
+              muted: '#64748B',
+              terracotta: '#D97706',
+              rose: '#E11D48',
               emerald: '#059669',
-              blue: '#2563EB',
-              amber: '#EA580C',
-              surface: '#F8FAFC',
+              sky: '#0284C7',
             }
           }
         }
@@ -30,7 +32,6 @@
     };
   </script>
   <style>
-    /* 隐藏水平滚动条但保留滑动能力 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -38,91 +39,154 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* 平滑过渡与触控反馈 */
     .tap-highlight-none {
       -webkit-tap-highlight-color: transparent;
     }
-    @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .animate-slide-up {
-      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .animate-fade-up {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900 pb-24">
+<body class="bg-[#FAF7F2] text-slate-900 font-sans antialiased selection:bg-amber-100 selection:text-amber-950 pb-28">
 
-  <!-- 顶部吸顶导航栏与总进度 -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+  <!-- 顶部吸顶双人旅行联动栏 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200/70 shadow-xs">
+    <div class="max-w-3xl mx-auto px-3.5 sm:px-5 pt-3 pb-2.5">
+      <!-- 品牌标语与快捷操作按钮 -->
       <div class="flex items-start justify-between gap-2">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              2026 冬季双城记
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300/70">
+              CDC-trip · 双人记录簿
             </span>
-            <span class="text-xs font-medium text-slate-500">12月16日 周三 — 12月20日 周日</span>
+            <span id="live-date-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+              <!-- 动态渲染日期与所在状态 -->
+            </span>
           </div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight mt-1">
-            成都 · 九寨沟 5日舒心行程
+          <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight mt-1 truncate">
+            成都 · 九寨沟 5日浪漫漫游
           </h1>
         </div>
-        <!-- 锚点汇总抽屉按钮 -->
-        <button
-          id="open-anchors-btn"
-          type="button"
-          class="tap-highlight-none shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-          </svg>
-          <span>重要锚点/地址</span>
-        </button>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="openModal('album-modal')"
+            class="tap-highlight-none inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-all"
+            title="查看双人旅行相册与记录簿"
+          >
+            <span>📷</span>
+            <span class="hidden xs:inline sm:inline">相册</span>
+            <span id="header-photo-count" class="px-1.5 py-0.2 rounded-full bg-amber-600 text-white text-[10px] tabular-nums">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openModal('sync-modal')"
+            class="tap-highlight-none inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold shadow-xs transition-all"
+            title="微信同步打卡码 / 锚点信息"
+          >
+            <span>💑</span>
+            <span>同步/锚点</span>
+          </button>
+        </div>
       </div>
 
-      <!-- 整体行程完成进度条 -->
-      <div class="mt-2.5 flex items-center gap-3">
-        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
-          <div id="progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      <!-- “今天几号我就在那里”实时联动条 + 模拟日期切换 -->
+      <div class="mt-2.5 bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 min-w-0 flex-1">
+          <span class="shrink-0 w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span id="location-linkage-text" class="font-semibold text-slate-800 truncate">
+            正在定位当前行程节点...
+          </span>
         </div>
-        <span id="progress-text" class="text-xs font-semibold text-slate-600 tabular-nums shrink-0">
-          已完成 0 / 0 项
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <label for="sim-date-select" class="text-[11px] text-slate-600 font-medium">日期联动:</label>
+          <select
+            id="sim-date-select"
+            onchange="handleDateModeChange(this.value)"
+            class="bg-white border border-amber-300 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="auto">系统时间自动</option>
+            <option value="2026-12-16">12/16 (周三 D1)</option>
+            <option value="2026-12-17">12/17 (周四 D2)</option>
+            <option value="2026-12-18">12/18 (周五 D3)</option>
+            <option value="2026-12-19">12/19 (周六 D4)</option>
+            <option value="2026-12-20">12/20 (周日 D5)</option>
+          </select>
+
+          <button
+            type="button"
+            onclick="jumpToCurrentStop()"
+            class="tap-highlight-none px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow-2xs transition-colors"
+          >
+            跳到所在点
+          </button>
+        </div>
+      </div>
+
+      <!-- 双人总体进度条 -->
+      <div class="mt-2 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+          <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <span id="overall-progress-text" class="text-[11px] sm:text-xs font-bold text-slate-700 tabular-nums shrink-0">
+          双人进度 0 / 0
         </span>
       </div>
     </div>
 
-    <!-- 日期切换标签栏 (Day 1 ~ Day 5 + 全部总览) -->
-    <nav aria-label="行程日期切换" class="border-t border-slate-100 bg-slate-50/70">
+    <!-- Day 1 ~ Day 5 + 旅行相册总览标签栏 -->
+    <nav aria-label="行程日期切换" class="border-t border-amber-100 bg-white">
       <div id="day-tabs" class="max-w-3xl mx-auto px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <!-- 由 JS 动态渲染标签按钮 -->
+        <!-- 动态渲染 -->
       </div>
     </nav>
   </header>
 
   <!-- 主内容区域 -->
-  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-6" id="itinerary-container">
-    <!-- 行程卡片由 JS 动态渲染 -->
+  <main id="main-content" class="max-w-3xl mx-auto px-3.5 sm:px-5 pt-4 space-y-5">
+    <!-- 动态渲染行程卡片或相册记录簿 -->
   </main>
 
-  <!-- 底部快捷操作栏 -->
-  <footer class="fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2.5 px-4">
-    <div class="max-w-3xl mx-auto flex items-center justify-between text-xs text-slate-600">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-        <span>户外高对比模式 · 精确门牌号一键复制打车</span>
+  <!-- 底部固定记录簿快捷栏 -->
+  <footer class="fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur-md border-t border-amber-200/80 py-2.5 px-3.5 sm:px-5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 text-xs text-slate-600">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0">我们两个人</span>
+        <span class="truncate text-[11px] sm:text-xs">勾选打卡 · 上传景点照片 · 导出微信同步码</span>
       </div>
-      <button
-        id="reset-progress-btn"
-        type="button"
-        class="tap-highlight-none px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 font-medium transition-colors"
-      >
-        重置打卡
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="exportJournalJson()"
+          class="tap-highlight-none px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold text-[11px] transition-colors"
+        >
+          备份记录
+        </button>
+        <button
+          type="button"
+          onclick="openModal('reset-modal')"
+          class="tap-highlight-none px-2 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 font-medium text-[11px] transition-colors"
+        >
+          重置
+        </button>
+      </div>
     </div>
   </footer>
 
-  <!-- Toast 提示框 (显示实际复制出的精确打车地址) -->
+  <!-- Toast 提示框 -->
   <div
     id="toast"
     role="status"
@@ -133,238 +197,271 @@
       <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
       </svg>
-      <span id="toast-message" class="leading-snug break-all">已复制打车地址</span>
+      <span id="toast-message" class="leading-snug break-all">已完成操作</span>
     </div>
   </div>
 
-  <!-- 重要提醒 / 锚点汇总抽屉模态框 -->
-  <div id="anchors-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <!-- 背景遮罩 -->
-    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+  <!-- 手绘路线图放大灯箱 (Lightbox) -->
+  <div id="image-lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xs flex flex-col justify-between p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between text-white max-w-4xl w-full mx-auto">
+      <div>
+        <div id="lightbox-title" class="text-sm sm:text-base font-bold">手绘动线图</div>
+        <div id="lightbox-subtitle" class="text-xs text-slate-300">点击图片可切换放大细节，点右上角关闭</div>
+      </div>
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="tap-highlight-none p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors"
+        aria-label="关闭大图"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
 
-    <!-- 抽屉面板 -->
-    <div class="fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-xl max-h-[88vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-slide-up">
-      <!-- 抽屉头部 -->
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+    <div class="flex-1 flex items-center justify-center overflow-auto my-3 max-w-4xl w-full mx-auto">
+      <img
+        id="lightbox-img"
+        src=""
+        alt="手绘行程地图放大预览"
+        onclick="toggleLightboxScale(this)"
+        class="max-h-full max-w-full rounded-2xl shadow-2xl transition-transform duration-200 cursor-zoom-in object-contain"
+      />
+    </div>
+
+    <div class="text-center text-xs text-slate-300 pb-1">
+      提示：若上传至 GitHub Pages，请确保 `20261216.jpg` ~ `20261220.jpg` 与 `index.html` 放在同一根目录。
+    </div>
+  </div>
+
+  <!-- 照片详情与随笔编辑弹窗 -->
+  <div id="photo-detail-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeModal('photo-detail-modal')"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-lg max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
         <div>
-          <h2 id="modal-title" class="text-base sm:text-lg font-bold text-slate-900">重要交通锚点 & 精确打车地址</h2>
-          <p class="text-xs text-slate-500 mt-0.5">点击按钮直接复制完整街道地址，粘贴至滴滴/高德即用</p>
+          <h3 id="photo-modal-stop-title" class="text-sm sm:text-base font-bold text-slate-900">景点合影与记录</h3>
+          <p id="photo-modal-meta" class="text-xs text-slate-500">双人旅行记录簿</p>
         </div>
-        <button
-          id="close-anchors-btn"
-          type="button"
-          class="tap-highlight-none p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
-          aria-label="关闭弹窗"
-        >
+        <button type="button" onclick="closeModal('photo-detail-modal')" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3">
+        <img id="photo-modal-img" src="" alt="旅行照片预览" class="w-full max-h-72 object-contain rounded-2xl bg-slate-100 border border-slate-200" />
+        <div>
+          <label for="photo-caption-input" class="block text-xs font-bold text-slate-700 mb-1">我们的打卡随笔 / 心情备注</label>
+          <input
+            id="photo-caption-input"
+            type="text"
+            placeholder="例如：今天花花超可爱，两个人一起拍到啦！"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button
+            id="photo-delete-btn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors"
+          >
+            删除这张照片
+          </button>
+          <button
+            id="photo-save-caption-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors"
+          >
+            保存随笔
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 微信同步码 & 重要锚点抽屉模态框 -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeModal('sync-modal')"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-xl max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-amber-50/70">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">💑 双人微信进度同步 & 核心锚点</h2>
+          <p class="text-xs text-slate-600 mt-0.5">导出打卡进度码发微信给 TA，或粘贴对方的进度码同步打卡</p>
+        </div>
+        <button type="button" onclick="closeModal('sync-modal')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- 抽屉内容区 -->
-      <div class="p-5 overflow-y-auto space-y-5 text-sm">
-        <!-- 1. 航班信息 -->
-        <section class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4">
-          <div class="flex items-center gap-2 font-bold text-blue-900 mb-2.5">
-            <span>✈️ 往返航班锚点（双流机场）</span>
-          </div>
-          <div class="space-y-2 text-xs sm:text-sm text-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-blue-100">
-              <div>
-                <span class="font-bold text-blue-700">去程 12/16 (周三)</span>
-                <p class="mt-0.5 font-medium">09:30 广州白云机场 → 11:55 成都双流国际机场</p>
-                <p class="text-xs text-slate-500 mt-0.5">地址：成都市双流区机场南二路（成都双流国际机场）</p>
-              </div>
-              <button type="button" onclick="copyExactAddress('成都市双流区机场南二路（成都双流国际机场）', this)" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-semibold text-xs hover:bg-blue-100 transition-colors">复制精确地址</button>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-blue-100">
-              <div>
-                <span class="font-bold text-amber-700">回程 12/20 (周日)</span>
-                <p class="mt-0.5 font-medium">15:30 成都双流国际机场 → 18:00 广州白云机场</p>
-                <p class="text-xs text-slate-500 mt-0.5">地址：成都市双流区机场南二路（成都双流国际机场T1/T2航站楼）</p>
-              </div>
-              <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md border border-amber-200">13:20 必须出发</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- 2. 城际动车 -->
-        <section class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
-          <div class="flex items-center gap-2 font-bold text-amber-900 mb-2.5">
-            <span>🚄 城际动车硬卡点（已购票）</span>
-          </div>
-          <div class="space-y-2 text-xs sm:text-sm text-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-amber-100">
-              <div>
-                <span class="font-bold text-amber-700">去程 12/17 (周四) · G5766</span>
-                <p class="mt-0.5 font-medium">14:39 成都东站 → 16:37 黄龙九寨站</p>
-                <p class="text-xs text-slate-500 mt-0.5">地址：成都市成华区邛崃山路333号（成都东站）</p>
-              </div>
-              <button type="button" onclick="copyExactAddress('成都市成华区邛崃山路333号（成都东站）', this)" class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 font-semibold text-xs hover:bg-amber-100 transition-colors">复制精确地址</button>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-amber-100">
-              <div>
-                <span class="font-bold text-amber-700">回程 12/18 (周五) · C5758</span>
-                <p class="mt-0.5 font-medium">20:33 黄龙九寨站 → 22:20 成都东站</p>
-                <p class="text-xs text-slate-500 mt-0.5">地址：阿坝藏族羌族自治州松潘县川主寺镇（黄龙九寨站）</p>
-              </div>
-              <button type="button" onclick="copyExactAddress('阿坝藏族羌族自治州松潘县川主寺镇（黄龙九寨站）', this)" class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 font-semibold text-xs hover:bg-amber-100 transition-colors">复制精确地址</button>
-            </div>
+      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
+        <!-- 双人身份切换（“我” vs “TA”） -->
+        <section class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+          <div class="font-bold text-rose-900 mb-1.5">当前操作视角（我们两个人）</div>
+          <p class="text-xs text-slate-600 mb-3">每个景点支持分别勾选“我已打卡”和“TA已打卡”，也可一键标记“双人已打卡”。切换视角可决定点击“快速打卡”时默认勾选哪一方：</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              id="role-btn-me"
+              type="button"
+              onclick="setActiveRole('me')"
+              class="p-2.5 rounded-xl border font-bold text-xs transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>🙋‍♂️</span>
+              <span>我是：我 (Person A)</span>
+            </button>
+            <button
+              id="role-btn-partner"
+              type="button"
+              onclick="setActiveRole('partner')"
+              class="p-2.5 rounded-xl border font-bold text-xs transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>🙋‍♀️</span>
+              <span>我是：TA (Person B)</span>
+            </button>
           </div>
         </section>
 
-        <!-- 3. 酒店住宿 -->
-        <section class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
-          <div class="flex items-center gap-2 font-bold text-emerald-900 mb-2.5">
-            <span>🏨 酒店住宿与行李策略</span>
+        <!-- 微信进度码导出 & 导入 -->
+        <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">📲 微信打卡进度码（免服务器同步）</h3>
+            <button
+              type="button"
+              onclick="generateAndCopySyncCode(this)"
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+            >
+              生成并复制进度码
+            </button>
           </div>
-          <div class="space-y-2.5 text-xs sm:text-sm text-slate-800">
-            <div class="bg-white p-3 rounded-xl border border-emerald-100">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="font-bold text-emerald-800">成都春熙路IFS亚朵酒店</span>
-                  <span class="ml-1.5 text-xs bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-semibold">周三 / 周五 / 周六晚</span>
-                  <p class="text-xs text-slate-700 font-medium mt-1">精确地址：成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）</p>
-                  <p class="text-xs text-slate-500 mt-0.5">周四退房可免费寄存大件行李，背双肩包轻装赴九寨</p>
-                </div>
-                <button type="button" onclick="copyExactAddress('成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）', this)" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700 transition-colors">复制精确地址</button>
-              </div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-emerald-100">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="font-bold text-emerald-800">全季酒店（九寨沟景区店）</span>
-                  <span class="ml-1.5 text-xs bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-semibold">周四晚</span>
-                  <p class="text-xs text-slate-700 font-medium mt-1">精确地址：阿坝藏族羌族自治州九寨沟县漳扎镇彭丰村（全季酒店九寨沟景区店）</p>
-                  <p class="text-xs text-slate-500 mt-0.5">距九寨沟游客中心步行约 10~12 分钟</p>
-                </div>
-                <button type="button" onclick="copyExactAddress('阿坝藏族羌族自治州九寨沟县漳扎镇彭丰村（全季酒店九寨沟景区店）', this)" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700 transition-colors">复制精确地址</button>
-              </div>
-            </div>
+          <textarea
+            id="sync-code-box"
+            rows="3"
+            placeholder="点击上方“生成并复制进度码”可复制当前打卡进度发微信；也可把对方发来的进度码粘贴到这里，点下方“导入同步”..."
+            class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          ></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500">提示：照片因体积较大建议各自手机保存，打卡状态可通过进度码互传合并。</span>
+            <button
+              type="button"
+              onclick="importSyncCode()"
+              class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors"
+            >
+              导入并合并进度
+            </button>
           </div>
         </section>
 
-        <!-- 4. 预约与穿衣备忘 -->
-        <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-slate-700">
-          <h3 class="font-bold text-slate-900">📌 预约与冬季防寒关键备忘</h3>
-          <ul class="list-disc pl-4 space-y-1.5">
-            <li><strong class="text-slate-900">实名预约：</strong>熊猫基地（周四上午场 08:00-12:00）、三星堆博物馆（周六上午场，现场无当日票）、锦江剧场《芙蓉国粹》（周六晚场提前选前排）、黄龙九寨站接驳（九旅悦行直通车或正规拼车）。</li>
-            <li><strong class="text-slate-900">九寨沟物资：</strong>景区内藏寨无商业炒菜餐馆，仅诺日朗中心有餐饮；务必提前在成都备好<strong class="text-amber-700">自热米饭、保温杯热水、巧克力</strong>。</li>
-            <li><strong class="text-slate-900">防滑保暖：</strong>九寨沟 12 月约 -6°C ~ 6°C，栈道易有暗冰，<strong class="text-slate-900">防滑防水鞋 + 厚羽绒服 + 墨镜</strong>为刚需。</li>
-          </ul>
+        <!-- 核心交通与酒店精确地址 -->
+        <section class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 space-y-2.5">
+          <h3 class="font-bold text-blue-950">📍 关键锚点精确打车地址</h3>
+          <div id="anchor-quick-list" class="space-y-2">
+            <!-- 动态渲染核心锚点 -->
+          </div>
         </section>
       </div>
     </div>
   </div>
 
-  <!-- 确认重置弹窗 (替代 confirm()) -->
+  <!-- 确认重置弹窗 -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
-    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
-    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm bg-white rounded-2xl p-5 shadow-xl border border-slate-200">
-      <h3 class="text-base font-bold text-slate-900">确认重置所有打卡记录？</h3>
-      <p class="text-xs sm:text-sm text-slate-600 mt-1.5">此操作将清空所有已勾选的“已完成”行程状态，方便重新开始记录。</p>
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeModal('reset-modal')"></div>
+    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm bg-white rounded-2xl p-5 shadow-xl border border-slate-200 animate-fade-up">
+      <h3 class="text-base font-bold text-slate-900">重置双人打卡与记录簿？</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1.5">建议先点底部“备份记录”下载 JSON 存档，再决定是否清空当前打卡与照片记录。</p>
       <div class="mt-4 flex items-center justify-end gap-2">
-        <button id="cancel-reset-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">取消</button>
-        <button id="confirm-reset-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700">确认重置</button>
+        <button type="button" onclick="closeModal('reset-modal')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">取消</button>
+        <button type="button" onclick="confirmResetAll()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">确认清空</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. 完整 5 日行程数据模型（每站均配备高德/滴滴打车可用的确切街道地址）
+    // 1. 5天行程数据（2026-12-16 ~ 2026-12-20），绑定 20261216.jpg ~ 20261220.jpg
     // =========================================================================
-    const ITINERARY_DATA = [
+    const TRIP_DAYS = [
       {
         dayId: 1,
+        dateStr: "2026-12-16",
         shortLabel: "Day 1",
-        dateLabel: "12/16 周三",
-        themeTitle: "落地成都 & 悠闲漫步太古里",
-        summary: "双流落地进城休整 → 城西三国与诗圣遗迹 → 华兴街/太古里晚餐与夜游",
-        weatherTip: "成都阴冷约 4°C~11°C，落地第一天悠闲慢逛，为周四早起保存体力",
-        items: [
+        dateLabel: "12月16日 周三",
+        mapImage: "20261216.jpg",
+        theme: "落地成都 & 悠闲漫步太古里",
+        summary: "双流落地进城休整 → 武侯祠/锦里 → 杜甫草堂 → 华兴街/太古里晚餐与夜景",
+        tip: "落地第一天悠闲慢逛，为周四早起看熊猫保存体力；晚餐提前手机线上取号防排队。",
+        stops: [
           {
-            id: "d1-1",
+            id: "d1-s1",
             time: "11:55 - 12:45",
-            title: "双流机场落地 ➔ 入住春熙路IFS亚朵酒店",
-            category: "交通/住宿",
-            exactAddress: "成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）",
-            transit: "从【成都市双流区机场南二路（成都双流国际机场）】打车约 19km · 30～35 分钟",
-            deadline: null,
-            notes: "09:30 广州白云起飞，11:55 抵达成都双流国际机场（T1/T2）。打车直达春熙路IFS亚朵酒店办理入住并稍作休整（12:45~13:45）。"
+            startHour: 11.9,
+            endHour: 13.75,
+            name: "成都双流国际机场 ➔ 成都春熙路IFS亚朵酒店",
+            tag: "落地入住",
+            exactAddress: "成都市锦江区红星路二段70号",
+            placeHint: "成都春熙路IFS亚朵酒店",
+            transit: "09:30 广州起飞 → 11:55 抵【成都市双流区空港一路（成都双流国际机场）】，打车约 19km（30～35分钟）到酒店办理入住并休整。",
+            hardDeadline: null,
+            notes: "办理入住并稍作休整，换上舒适外套准备下午的城西慢游。",
+            diningList: []
           },
           {
-            id: "d1-2",
+            id: "d1-s2",
             time: "14:15 - 16:00",
-            title: "游览武侯祠 & 顺路漫步锦里",
-            category: "景点",
-            exactAddress: "成都市武侯区武侯祠大街231号（成都武侯祠博物馆）",
-            transit: "酒店打车约 5.5km · 预计 15 分钟",
-            deadline: null,
-            notes: "欣赏经典红墙竹影与三国文化遗迹，随后顺路逛隔壁免费开放的锦里古街，沿途小吃/饮品随缘尝鲜。"
+            startHour: 14.25,
+            endHour: 16.0,
+            name: "武侯祠 & 锦里古街",
+            tag: "三国红墙",
+            exactAddress: "成都市武侯区武侯祠大街231号",
+            placeHint: "成都武侯祠博物馆",
+            transit: "酒店打车约 5.5km（约 15 分钟）",
+            hardDeadline: null,
+            notes: "逛红墙竹影、诸葛亮殿与三国遗迹，顺路漫步旁边锦里古街，沿途小吃饮品随缘尝鲜。",
+            diningList: []
           },
           {
-            id: "d1-3",
+            id: "d1-s3",
             time: "16:15 - 17:45",
-            title: "杜甫草堂清幽散步",
-            category: "景点",
-            exactAddress: "成都市青羊区青华路37号（杜甫草堂博物馆）",
-            transit: "锦里打车约 4km · 预计 12～15 分钟",
-            deadline: null,
-            notes: "诗圣故居，古木参天、红墙竹林非常清幽，轻松漫步约 1.5 小时。"
+            startHour: 16.25,
+            endHour: 17.75,
+            name: "杜甫草堂博物馆",
+            tag: "诗圣故居",
+            exactAddress: "成都市青羊区青华路37号",
+            placeHint: "杜甫草堂博物馆",
+            transit: "锦里打车约 4km（约 12～15 分钟）",
+            hardDeadline: null,
+            notes: "清幽林木与红墙竹林，下午光线柔和，适合两个人并肩慢慢散步拍照。",
+            diningList: []
           },
           {
-            id: "d1-4",
-            time: "18:00 - 19:30",
-            title: "华兴街 / 太古里商圈晚餐（预留 1.5 小时）",
-            category: "餐饮",
-            exactAddress: "成都市锦江区东糠市街1号（马旺子·川小馆）",
-            transit: "杜甫草堂打车回春熙路/华兴街 · 预计 20 分钟",
-            deadline: null,
-            notes: "周三晚川剧已移至周六，今晚时间充裕，可提前在手机线上取号防排队。下方可一键复制备选餐厅地址。",
-            diningOptions: [
+            id: "d1-s4",
+            time: "18:00 - 21:30",
+            startHour: 18.0,
+            endHour: 22.5,
+            name: "华兴街 / 春熙路 / 太古里晚餐与夜游",
+            tag: "太古里慢逛",
+            exactAddress: "成都市锦江区红星路二段70号",
+            placeHint: "成都远洋太古里 / 春熙路商圈",
+            transit: "杜甫草堂打车约 20 分钟至商圈，晚餐与逛街后步行回酒店",
+            hardDeadline: null,
+            notes: "川剧变脸已安排在周六晚，周三晚无需赶场！吃饱后慢逛太古里与春熙路夜景，喝杯茶饮或三旬糖水后步行回酒店。",
+            diningList: [
               {
                 name: "马旺子·川小馆（太古里店）",
-                tag: "必吃榜川菜",
-                address: "成都市锦江区东糠市街1号（马旺子·川小馆）",
-                desc: "招牌血旺、宫保茄香虾球、鸡豆花，建议提前线上取号。"
+                address: "成都市锦江区东糠市街1号",
+                note: "招牌血旺、宫保茄香虾球，建议提前线上取号。"
               },
               {
                 name: "岳老老火锅（华兴街店）",
-                tag: "传统老火锅",
-                address: "成都市锦江区华兴正街（岳老老火锅）",
-                desc: "地道成都老火锅，还有免费现炒蛋炒饭，建议提前取号。"
+                address: "成都市锦江区华兴正街",
+                note: "老火锅配免费现炒蛋炒饭，提前线上取号。"
               },
               {
-                name: "雨田饭店（华兴街老字号）",
-                tag: "快手家常菜",
-                address: "成都市锦江区华兴正街54号（雨田饭店）",
-                desc: "老成都烟火气馆子，出菜快、人均亲民。"
-              }
-            ]
-          },
-          {
-            id: "d1-5",
-            time: "19:30 以后",
-            title: "慢逛太古里 & 春熙路夜景，步行回酒店",
-            category: "景点/茶饮",
-            exactAddress: "成都市锦江区中纱帽街8号（成都远洋太古里）",
-            transit: "商圈内步行 · 逛完直接步行回红星路二段70号亚朵酒店",
-            deadline: null,
-            notes: "顺路打卡 IFS 爬墙大熊猫与太古里夜景灯光，喝杯茶饮或糖水后直接步行回酒店休息。",
-            diningOptions: [
-              {
-                name: "李山山茶事 / 锦城吃茶",
-                tag: "本土人气茶饮",
-                address: "成都市锦江区中纱帽街8号（成都远洋太古里）",
-                desc: "成都特色鲜奶茶，饭后解腻正好。"
-              },
-              {
-                name: "三旬糖水 / 三样子",
-                tag: "温热甜品",
-                address: "成都市锦江区中纱帽街8号（成都远洋太古里）",
-                desc: "冬季夜晚来一碗热甜品或冰粉糖水，逛完步行回酒店。"
+                name: "李山山茶事 / 三旬糖水",
+                address: "成都市锦江区中纱帽街8号",
+                note: "饭后茶饮与温热糖水，逛完步行回亚朵。"
               }
             ]
           }
@@ -372,87 +469,84 @@
       },
       {
         dayId: 2,
+        dateStr: "2026-12-17",
         shortLabel: "Day 2",
-        dateLabel: "12/17 周四",
-        themeTitle: "早起看熊猫 ➔ 动车赴黄龙九寨 ➔ 抵沟口",
-        summary: "08:00 首批进熊猫基地 → 回酒店退房寄行李+午餐 → 14:39 G5766 动车 → 晚抵九寨沟口",
-        weatherTip: "九寨沟夜间零下，出站前务必提前拿出厚羽绒服与毛线帽",
-        items: [
+        dateLabel: "12月17日 周四",
+        mapImage: "20261217.jpg",
+        theme: "早起看熊猫 ➔ 动车赴黄龙九寨 ➔ 抵沟口",
+        summary: "08:00 看熊猫 → 回酒店退房寄行李+午餐 → 14:39 G5766 动车 → 晚抵九寨沟口全季",
+        tip: "九寨沟温差大，出站前穿好厚羽绒服；提前订好 16:37 黄龙九寨站接驳车。",
+        stops: [
           {
-            id: "d2-1",
+            id: "d2-s1",
             time: "07:15 - 11:00",
-            title: "成都大熊猫繁育研究基地（南大门入园）",
-            category: "景点",
-            exactAddress: "成都市成华区熊猫大道1375号（成都大熊猫繁育研究基地南大门）",
-            transit: "07:15 酒店打车约 14km · 预计 25 分钟",
-            deadline: "08:00 开园首批入园",
-            notes: "省力路线：南大门入园直奔【6号别墅】看花花和叶（早起最活跃）➔ 步行至太阳/月亮产房看幼崽 ➔ 乘观光车（30元/人）至小熊猫活动区 ➔ 乘观光车返回南大门。"
+            startHour: 7.25,
+            endHour: 11.0,
+            name: "成都大熊猫繁育研究基地",
+            tag: "看花花与国宝",
+            exactAddress: "成都市成华区熊猫大道1375号",
+            placeHint: "成都大熊猫繁育研究基地南大门",
+            transit: "07:15 酒店打车约 14km（约 25 分钟）",
+            hardDeadline: "08:00 首批入园看熊猫",
+            notes: "入园直奔 6 号别墅看花花及太阳产房，乘观光车游览，11:00 前后准备返程。",
+            diningList: []
           },
           {
-            id: "d2-2",
+            id: "d2-s2",
             time: "11:15 - 13:00",
-            title: "回亚朵退房寄存大件行李 + 春熙路午餐",
-            category: "餐饮/住宿",
-            exactAddress: "成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）",
-            transit: "熊猫基地打车回春熙路 · 预计 25 分钟",
-            deadline: "13:15 必须出发去东站",
-            notes: "办理退房并将大件行李免费寄存在前台，只背双肩包轻装去九寨沟。午餐选出餐快的店，切勿因长排队误车。",
-            diningOptions: [
+            startHour: 11.25,
+            endHour: 13.0,
+            name: "回春熙路亚朵退房寄行李 & 快速午餐",
+            tag: "退房寄存",
+            exactAddress: "成都市锦江区红星路二段70号",
+            placeHint: "成都春熙路IFS亚朵酒店",
+            transit: "熊猫基地打车约 25 分钟回酒店",
+            hardDeadline: "13:15 出发前往成都东站",
+            notes: "大件行李寄存在亚朵前台，只背双肩包轻装去九寨；午餐选出餐快的砂锅或简餐防误车。",
+            diningList: [
               {
-                name: "陶德砂锅（春熙路总府路店）",
-                tag: "暖胃快手首选",
-                address: "成都市锦江区总府路29号（陶德砂锅春熙路店）",
-                desc: "青豆肥肠、蒜蓉虾仁粉丝砂锅，上菜快且热乎。"
-              },
-              {
-                name: "春熙路周边简餐/面食",
-                tag: "备选防排队",
-                address: "成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）",
-                desc: "若陶德排队超过20分钟，果断改选周边面馆或直接赴东站候车。"
+                name: "陶德砂锅（春熙路店）",
+                address: "成都市锦江区总府路29号",
+                note: "暖胃快手砂锅，若排队久可改选周边简餐。"
               }
             ]
           },
           {
-            id: "d2-3",
+            id: "d2-s3",
             time: "13:15 - 16:37",
-            title: "成都东站 ➔ 搭乘动车 G5766 赴黄龙九寨站",
-            category: "交通",
-            exactAddress: "成都市成华区邛崃山路333号（成都东站）",
-            transit: "13:15 打车约 7km（约20分钟）+ 动车 1小时58分",
-            deadline: "G5766 · 14:39 发车",
-            notes: "13:35 前后抵达成都东站进站安检，14:39 准点发车，16:37 抵达海拔约 2900 米的黄龙九寨站（阿坝藏族羌族自治州松潘县川主寺镇）。下车动作放缓防高反。"
+            startHour: 13.25,
+            endHour: 16.65,
+            name: "成都东站 ➔ 动车 G5766 赴黄龙九寨站",
+            tag: "G5766 动车",
+            exactAddress: "成都市成华区琼林四路",
+            placeHint: "成都东站",
+            transit: "13:15 打车约 7km（约 20 分钟）到成都东站，乘 G5766（14:39 - 16:37）赴【阿坝藏族羌族自治州松潘县川主寺镇（黄龙九寨站）】",
+            hardDeadline: "G5766 · 14:39 发车",
+            notes: "16:37 抵达黄龙九寨站，出站后衔接九旅悦行直通车或预约拼车（约 85km 山路，1.5～2 小时）。",
+            diningList: []
           },
           {
-            id: "d2-4",
-            time: "16:45 - 18:30",
-            title: "黄龙九寨站接驳 ➔ 入住全季酒店（九寨沟景区店）",
-            category: "交通/住宿",
-            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇彭丰村（全季酒店九寨沟景区店）",
-            transit: "九旅悦行直通车或预约拼车 · 约 85km 山路（1.5～2小时）",
-            deadline: null,
-            notes: "提前1~2天订好衔接 16:37 到站的直通车或拼车（送到酒店门口更省步行）。抵达后办理入住，确认房间供暖。"
-          },
-          {
-            id: "d2-5",
-            time: "19:00 以后",
-            title: "九寨沟口藏式晚餐 & 确认次日返程接驳",
-            category: "餐饮",
-            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇彭丰村（全季酒店九寨沟景区店）",
-            transit: "酒店周边步行可达（漳扎镇彭丰村/边边街）",
-            deadline: null,
-            notes: "饭后早点休息不洗头防着凉，顺便核对次日 16:45 出发去黄龙九寨站的拼车/直通车时间。",
-            diningOptions: [
+            id: "d2-s4",
+            time: "18:30 - 21:00",
+            startHour: 18.5,
+            endHour: 22.0,
+            name: "全季酒店(九寨沟景区店)入住 & 藏式晚餐",
+            tag: "沟口入住",
+            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口",
+            placeHint: "全季酒店(九寨沟景区店)",
+            transit: "山路接驳约 1.5～2 小时抵达沟口，步行吃晚饭",
+            hardDeadline: null,
+            notes: "办理入住，步行品尝藏餐或牦牛肉汤锅，饭后早点休息适应海拔。",
+            diningList: [
               {
                 name: "如意林卡藏餐吧",
-                tag: "高人气藏餐",
-                address: "阿坝藏族羌族自治州九寨沟县漳扎镇彭丰村（如意林卡藏餐吧）",
-                desc: "手抓肉、牦牛肉汤锅、青稞饼、酥油茶、如意奶茶、人参果酸奶（血肠按个人口味选）。"
+                address: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口",
+                note: "牦牛肉汤锅、青稞饼、酥油茶/奶茶，暖身又地道。"
               },
               {
                 name: "西红柿牦牛肉汤锅",
-                tag: "暖身汤锅",
-                address: "阿坝藏族羌族自治州九寨沟县漳扎镇彭丰村（全季酒店九寨沟景区店）",
-                desc: "高原夜晚喝热汤最舒服，补充体力备战次日全天游览。"
+                address: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口",
+                note: "酸甜开胃热汤锅，适合高原第一晚。"
               }
             ]
           }
@@ -460,796 +554,1332 @@
       },
       {
         dayId: 3,
+        dateStr: "2026-12-18",
         shortLabel: "Day 3",
-        dateLabel: "12/18 周五",
-        themeTitle: "九寨沟“不累人”Y字形游 ➔ 晚班动车返蓉",
-        summary: "08:30 进沟乘车上行+栈道下行 → 诺日朗中心自热饭与冰瀑 → 16:15 出沟 → 20:33 C5758 返成都",
-        weatherTip: "全天户外约 -6°C~6°C，栈道易有暗冰务必穿防滑鞋；进沟坐左侧、出沟坐右侧观景",
-        hasYRouteGuide: true,
-        items: [
+        dateLabel: "12月18日 周五",
+        mapImage: "20261218.jpg",
+        theme: "九寨沟“不累人”Y字形游 ➔ 晚班动车返蓉",
+        summary: "08:30 进沟乘车+栈道下行 → 诺日朗中心自热饭与冰瀑 → 左线长海/五彩池 → 树正沟出沟 → 20:33 C5758 返成都",
+        tip: "乘车口诀：进沟坐左侧、出沟坐右侧；带自热饭与热水；16:45 前必须乘上赴车站的车。",
+        stops: [
           {
-            id: "d3-1",
-            time: "07:30 - 08:30",
-            title: "酒店早餐退房寄包 ➔ 步行至九寨沟游客中心检票",
-            category: "景点",
-            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇301省道（九寨沟风景名胜区游客中心）",
-            transit: "全季酒店步行至沟口 · 约 10～12 分钟",
-            deadline: "08:30 准时检票入园",
-            notes: "退房后将随身行李寄存在全季前台，轻装背保温杯与午餐进沟。乘观光车上行时优先坐【左侧】靠窗位置。"
-          },
-          {
-            id: "d3-2",
+            id: "d3-s1",
             time: "08:30 - 11:30",
-            title: "上午右线·日则沟（箭竹海 ➔ 五花海 ➔ 珍珠滩瀑布）",
-            category: "景点",
-            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇301省道（九寨沟风景名胜区游客中心）",
-            transit: "景区观光车直达高点 + 沿木栈道轻松下行",
-            deadline: null,
-            notes: "冬季原始森林/天鹅海常关闭，观光车直达冬季最高开放站【箭竹海(09:00)】➔ 下行经熊猫海 ➔ 【五花海(10:00光线最佳精华点)】➔ 珍珠滩及珍珠滩瀑布 ➔ 镜海乘车回诺日朗。"
+            startHour: 8.5,
+            endHour: 11.5,
+            name: "九寨沟游客中心入园 & 上午右线日则沟",
+            tag: "日则沟五花海",
+            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口",
+            placeHint: "九寨沟景区游客中心（距全季步行约10~12分钟）",
+            transit: "07:30 早餐退房寄包，步行约 10～12 分钟至沟口，乘观光车直达箭竹海（上行坐左侧）",
+            hardDeadline: "08:30 入园 · 10:00 赏五花海",
+            notes: "沿木栈道轻松下行看箭竹海、熊猫海、五花海、珍珠滩瀑布、镜海，再返回诺日朗中心站。",
+            diningList: []
           },
           {
-            id: "d3-3",
+            id: "d3-s2",
             time: "11:30 - 12:30",
-            title: "诺日朗中心站(D)午餐休整 + 步行看诺日朗冰瀑",
-            category: "餐饮",
-            exactAddress: "诺日朗游客服务中心（自带自热米饭/热水）",
-            transit: "Y字形中心枢纽站步行",
-            deadline: null,
-            notes: "景区内藏寨无商业炒菜餐馆，诺日朗中心是唯一集中就餐点。吃完热饭顺路步行打卡壮观的诺日朗冰瀑。",
-            diningOptions: [
+            startHour: 11.5,
+            endHour: 12.5,
+            name: "诺日朗中心站午餐 & 诺日朗冰瀑",
+            tag: "诺日朗午餐",
+            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口",
+            placeHint: "九寨沟诺日朗中心站",
+            transit: "沟内中心枢纽站步行",
+            hardDeadline: null,
+            notes: "吃自带自热米饭/热食 + 保温杯热水（景区内藏寨无商业炒菜餐馆），顺路看诺日朗冰瀑。",
+            diningList: [
               {
-                name: "自带自热米饭 + 保温杯热水（强烈推荐）",
-                tag: "省时省钱吃得热",
-                address: "诺日朗游客服务中心（自带自热米饭/热水）",
-                desc: "提前在成都超市备好自热饭、巧克力与能量棒，坐在休息区吃热饭最省时间。"
-              },
-              {
-                name: "诺日朗中心餐厅",
-                tag: "景区内备选",
-                address: "诺日朗游客服务中心（自带自热米饭/热水）",
-                desc: "提供自助餐（约60~98元/人）及简餐小食。"
+                name: "自带自热米饭 + 保温杯热水",
+                address: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口",
+                note: "省时省钱、吃得热乎，最适合中午衔接下午行程。"
               }
             ]
           },
           {
-            id: "d3-4",
+            id: "d3-s3",
             time: "12:30 - 16:15",
-            title: "下午左线（长海/五彩池）➔ 下线树正沟出沟",
-            category: "景点",
-            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇301省道（九寨沟风景名胜区游客中心）",
-            transit: "观光车换乘（返程下行坐右侧观景）",
-            deadline: "16:15 盆景滩乘车出沟口",
-            notes: "先乘车上左线则查洼沟看【长海】雪山冰湖 ➔ 下行约15分钟至湛蓝不结冰的【五彩池】➔ 乘车回诺日朗换下行车，游览【犀牛海、老虎海、树正群海、芦苇海】，16:15 前后从盆景滩乘车出沟。"
+            startHour: 12.5,
+            endHour: 16.25,
+            name: "下午左线则查洼沟 & 树正沟下行出沟",
+            tag: "长海·五彩池·树正",
+            exactAddress: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口",
+            placeHint: "九寨沟盆景滩出口",
+            transit: "观光车上长海、五彩池 → 返诺日朗换下行车看犀牛海/老虎海/树正群海/芦苇海（下行坐右侧）",
+            hardDeadline: "16:15 盆景滩乘车出沟",
+            notes: "不走回头路串联左线与树正沟精华，16:15 前后在盆景滩乘车出沟。",
+            diningList: []
           },
           {
-            id: "d3-5",
+            id: "d3-s4",
             time: "16:20 - 22:50",
-            title: "取包赴黄龙九寨站 ➔ 动车 C5758 返蓉 ➔ 续住亚朵",
-            category: "交通/住宿",
-            exactAddress: "成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）",
-            transit: "16:45 赴【阿坝藏族羌族自治州松潘县川主寺镇（黄龙九寨站）】→ C5758(20:33-22:20) → 成都东站打车回亚朵",
-            deadline: "16:45 必须上车 · C5758 20:33 发车",
-            notes: "16:15~16:30 回全季取行李，最晚 16:45 乘预约车前往黄龙九寨站（18:30~20:33 候车吃简餐）。22:20 抵达成都东站后打车回春熙路IFS亚朵办理续住。"
+            startHour: 16.3,
+            endHour: 23.0,
+            name: "取行李赴黄龙九寨站 ➔ C5758 返蓉 ➔ 续住亚朵",
+            tag: "C5758 返成都",
+            exactAddress: "成都市锦江区红星路二段70号",
+            placeHint: "成都春熙路IFS亚朵酒店",
+            transit: "16:45 赴【阿坝藏族羌族自治州松潘县川主寺镇（黄龙九寨站）】→ 乘 C5758（20:33 - 22:20）抵成都东站（成都市成华区琼林四路）→ 打车约 7km（15～20分钟）回亚朵",
+            hardDeadline: "16:45 必须上车 · C5758 20:33 发车",
+            notes: "回全季酒店取随身行李后准时出发去车站；22:20 抵达成都东站打车回春熙路IFS亚朵酒店续住。",
+            diningList: []
           }
         ]
       },
       {
         dayId: 4,
+        dateStr: "2026-12-19",
         shortLabel: "Day 4",
-        dateLabel: "12/19 周六",
-        themeTitle: "探秘三星堆 ➔ 慢享鹤鸣茶社 ➔ 火锅川剧夜",
-        summary: "08:30 出发赴三星堆看国宝 → 回城午餐与鹤鸣茶社盖碗茶 → 老火锅 → 20:30 锦江剧场《芙蓉国粹》",
-        weatherTip: "今日三大核心亮点齐聚，提前预约三星堆上午票、火锅线上排号、川剧前排票",
-        items: [
+        dateLabel: "12月19日 周六",
+        mapImage: "20261219.jpg",
+        theme: "探秘三星堆 ➔ 慢享鹤鸣茶社 ➔ 火锅川剧夜",
+        summary: "08:30 出发赴三星堆 → 回城午餐与鹤鸣茶社 → 晚餐老火锅 → 20:30 锦江剧场川剧变脸",
+        tip: "三星堆门票需提前官方实名预约上午场；火锅提前线上排号；川剧演出提前选座。",
+        stops: [
           {
-            id: "d4-1",
+            id: "d4-s1",
             time: "08:30 - 12:30",
-            title: "前往广汉【三星堆博物馆】探秘古蜀国宝",
-            category: "景点",
-            exactAddress: "四川省德阳市广汉市西安路133号（三星堆博物馆）",
-            transit: "08:30 出发 · 高铁(成都东→三星堆站/广汉北站)或春熙路直通车/顺风车（约1小时）",
-            deadline: "提前实名预约周六上午场",
-            notes: "08:30 开馆，09:30~12:30 留足 3 小时看核心陈列馆（青铜大立人、青铜神树、黄金面具、纵目面具等）。【交通贴士】若坐高铁优先抢“三星堆站”（出站2元接驳公交直达），次选“广汉北站”（出站打车15分钟）；图省心可在春熙路IFS楼下坐景区直通车。"
+            startHour: 8.5,
+            endHour: 13.0,
+            name: "三星堆博物馆探秘古蜀文明",
+            tag: "青铜国宝",
+            exactAddress: "德阳市广汉市西安路133号",
+            placeHint: "三星堆博物馆",
+            transit: "08:30 酒店出发 · 高铁/直通车/打车约 1 小时（09:30～12:30 参观）",
+            hardDeadline: "提前实名预约周六上午场",
+            notes: "重点看青铜大立人、青铜神树、黄金面具与纵目面具，随后回成都市区（约 1 小时）。",
+            diningList: []
           },
           {
-            id: "d4-2",
+            id: "d4-s2",
             time: "13:30 - 15:00",
-            title: "返回成都市区吃午饭（预留 1.5 小时）",
-            category: "餐饮",
-            exactAddress: "成都市锦江区红星路三段1号IFS国际金融中心L6（南堂馆）",
-            transit: "三星堆返回成都市区 · 约 1 小时",
-            deadline: null,
-            notes: "回城途中可提前在手机查看餐厅排队情况，惬意享用经典川菜。下方可一键复制备选餐厅地址。",
-            diningOptions: [
-              {
-                name: "南堂馆（IFS国际金融中心店）",
-                tag: "环境雅致推荐",
-                address: "成都市锦江区红星路三段1号IFS国际金融中心L6（南堂馆）",
-                desc: "精致川菜代表，就在春熙路IFS楼上，适合中午舒舒服服坐下休息用餐。"
-              },
+            startHour: 13.5,
+            endHour: 15.0,
+            name: "成都市区午餐（留足 1.5 小时）",
+            tag: "经典川菜",
+            exactAddress: "成都市青羊区西玉龙街197号",
+            placeHint: "陈麻婆豆腐总店 / 南堂馆",
+            transit: "回城后市内打车约 10 分钟",
+            hardDeadline: null,
+            notes: "舒舒服服吃顿午饭，为下午的盖碗茶慢生活蓄力。",
+            diningList: [
               {
                 name: "陈麻婆豆腐总店",
-                tag: "百年非遗经典",
-                address: "成都市青羊区西玉龙街197号（陈麻婆豆腐总店）",
-                desc: "正宗麻婆豆腐、夫妻肺片，离人民公园方向也很顺路。"
+                address: "成都市青羊区西玉龙街197号",
+                note: "百年老字号川味，去人民公园方向顺路。"
+              },
+              {
+                name: "南堂馆（春熙路/IFS一带）",
+                address: "成都市锦江区红星路三段1号",
+                note: "环境舒适，适合午间慢享川菜。"
               }
             ]
           },
           {
-            id: "d4-3",
+            id: "d4-s3",
             time: "15:15 - 17:30",
-            title: "人民公园 · 百年鹤鸣茶社体验老成都慢生活",
-            category: "景点/茶饮",
-            exactAddress: "成都市青羊区少城路12号（人民公园鹤鸣茶社）",
-            transit: "市区打车前往人民公园 · 约 10 分钟",
-            deadline: null,
-            notes: "坐在银杏树下竹椅上喝一碗盖碗茶、晒晒太阳、体验采耳或听曲，彻底放松上午看展的腿脚。"
+            startHour: 15.25,
+            endHour: 17.5,
+            name: "人民公园 · 鹤鸣茶社",
+            tag: "盖碗茶慢生活",
+            exactAddress: "成都市青羊区少城路12号",
+            placeHint: "人民公园·鹤鸣茶社",
+            transit: "打车约 10 分钟至人民公园",
+            hardDeadline: null,
+            notes: "喝盖碗茶、晒太阳、体验老成都悠闲节奏，不赶场、不贪多。",
+            diningList: []
           },
           {
-            id: "d4-4",
+            id: "d4-s4",
             time: "18:00 - 19:45",
-            title: "成都地道老火锅 / 串串香晚餐（预留 1.5 小时+）",
-            category: "餐饮",
-            exactAddress: "成都市锦江区华兴正街（岳老老火锅）",
-            transit: "打车/步行往春熙路·华兴街·指挥街方向",
-            deadline: "19:50 前结束用餐赴剧场",
-            notes: "务必提前在手机线上取号，选离指挥街剧场顺路的门店，控制好节奏方便衔接 20:30 演出。",
-            diningOptions: [
+            startHour: 18.0,
+            endHour: 19.8,
+            name: "晚餐老火锅 / 串串香",
+            tag: "热辣火锅",
+            exactAddress: "成都市锦江区华兴正街",
+            placeHint: "岳老老火锅 / 五里关火锅 / 玉林串串香",
+            transit: "打车/步行往华兴街·春熙路·指挥街方向",
+            hardDeadline: "19:50 前结束用餐赴剧场",
+            notes: "提前手机线上取号，注意控制用餐时间，留出前往锦江剧场的余裕。",
+            diningList: [
               {
-                name: "岳老老火锅（华兴街店）",
-                tag: "免费现炒蛋炒饭",
-                address: "成都市锦江区华兴正街（岳老老火锅）",
-                desc: "离指挥街锦江剧场很近，锅底醇厚、现炒蛋炒饭是一绝，提前线上取号。"
+                name: "岳老老火锅",
+                address: "成都市锦江区华兴正街",
+                note: "离指挥街较近，提前线上取号。"
               },
               {
-                name: "五里关火锅（春熙路店）",
-                tag: "市井排队王",
-                address: "成都市锦江区魁星楼/春熙路店（五里关火锅）",
-                desc: "红油锅底香气足，鲜毛肚、耙鸡脚必点，务必提前手机排号。"
-              },
-              {
-                name: "玉林串串香",
-                tag: "自由撸串",
-                address: "成都市武侯区玉林街26号附23号（玉林串串香总店）",
-                desc: "想按签计费、自由控制食量与时间可选串串香。"
+                name: "五里关火锅",
+                address: "成都市锦江区魁星楼/春熙路商圈",
+                note: "人气老火锅，务必提前手机排号。"
               }
             ]
           },
           {
-            id: "d4-5",
+            id: "d4-s5",
             time: "20:15 - 21:50",
-            title: "锦江剧场 · 观赏《芙蓉国粹》川剧变脸大戏",
-            category: "演出",
-            exactAddress: "成都市锦江区指挥街108号（四川省川剧院·锦江剧场《芙蓉国粹》）",
-            transit: "晚饭后步行或起步价打车至指挥街 · 演出后步行/打车回亚朵",
-            deadline: "20:30 准时开演（提前20分钟入场）",
-            notes: "成都市川剧院根据地，专业度极高，可看首创“八头变脸”、吐火与灯光舞台大秀；看完直接回春熙路IFS亚朵休息。"
+            startHour: 20.25,
+            endHour: 22.2,
+            name: "锦江剧场 · 《芙蓉国粹》川剧变脸",
+            tag: "川剧变脸",
+            exactAddress: "成都市锦江区指挥街108号",
+            placeHint: "锦江剧场",
+            transit: "步行或起步价打车至指挥街108号，看完步行/打车回春熙路IFS亚朵酒店",
+            hardDeadline: "20:30 准时开演",
+            notes: "欣赏川剧变脸、吐火与传统戏曲大戏，结束后直接回酒店休息。",
+            diningList: []
           }
         ]
       },
       {
         dayId: 5,
+        dateStr: "2026-12-20",
         shortLabel: "Day 5",
-        dateLabel: "12/20 周日",
-        themeTitle: "文殊院祈福 ➔ 采购手信 ➔ 悠闲返程广州",
-        summary: "09:30 退房寄行李 → 文殊院祈福与糕点手信 → 春熙路最后一顿川菜 → 13:20 赴双流机场",
-        weatherTip: "文殊院门口糕点铺排队较多，注意卡好 11:30 返程吃午饭；13:20 准时出发去机场",
-        items: [
+        dateLabel: "12月20日 周日",
+        mapImage: "20261220.jpg",
+        theme: "文殊院祈福 ➔ 采购手信 ➔ 悠闲返程广州",
+        summary: "09:30 退房寄行李 → 文殊院祈福与糕点手信 → 春熙路午餐 → 13:20 打车去双流机场返程",
+        tip: "文殊院门口糕点铺排队较多，注意控制时间；13:20 必须打车前往双流机场。",
+        stops: [
           {
-            id: "d5-1",
+            id: "d5-s1",
             time: "09:30 - 11:30",
-            title: "酒店退房寄行李 ➔ 文殊院祈福 & 采购糕点手信",
-            category: "景点",
-            exactAddress: "成都市青羊区文殊院街66号（文殊院）",
-            transit: "09:30 出发打车约 3.2km · 预计 10～12 分钟",
-            deadline: "11:30 结束前往吃午饭",
-            notes: "古刹红墙祈福参拜、拍“幸福”红墙，顺路在文殊院街口购买现烤【闻酥园】或【宫廷糕点铺】（椒盐酥、桃酥、拿破仑等手信）。"
+            startHour: 9.5,
+            endHour: 11.5,
+            name: "文殊院祈福 & 采购糕点手信",
+            tag: "文殊院手信",
+            exactAddress: "成都市青羊区文殊院街66号",
+            placeHint: "文殊院",
+            transit: "09:30 酒店退房寄存大件行李，打车约 3.2km（10～12 分钟）前往文殊院",
+            hardDeadline: "11:30 结束前往午餐",
+            notes: "祈福参拜、古寺漫步，顺路买闻酥园或宫廷糕点铺（椒盐酥、桃酥等手信）。",
+            diningList: []
           },
           {
-            id: "d5-2",
-            time: "11:45 - 13:00",
-            title: "春熙路商圈收官午餐 + 回酒店取行李",
-            category: "餐饮/住宿",
-            exactAddress: "成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）",
-            transit: "文殊院打车回春熙路 · 预计 12 分钟",
-            deadline: "13:15 回酒店取行李",
-            notes: "选出餐节奏可控的店吃成都最后一顿正餐，13:00 前后买单步行回红星路二段70号亚朵取行李。",
-            diningOptions: [
+            id: "d5-s2",
+            time: "11:45 - 13:15",
+            startHour: 11.75,
+            endHour: 13.25,
+            name: "春熙路收官午餐 & 回酒店取行李",
+            tag: "收官正餐",
+            exactAddress: "成都市锦江区红星路二段70号",
+            placeHint: "成都春熙路IFS亚朵酒店",
+            transit: "文殊院打车约 12 分钟回春熙路商圈用餐，13:15 回酒店取行李",
+            hardDeadline: "13:15 取行李准备出发",
+            notes: "留足约 1.5 小时吃最后一顿正餐，13:15 准时回亚朵取回寄存的大件行李。",
+            diningList: [
               {
                 name: "鸡毛店·家常川菜（春熙路店）",
-                tag: "地道下饭川菜",
-                address: "成都市锦江区东大街下东大街段36号郁金香广场（鸡毛店春熙路店）",
-                desc: "土匪猪肝、蒜泥白肉、糖醋脆皮鱼，口碑稳妥且离酒店近。"
+                address: "成都市锦江区红星路二段70号",
+                note: "下饭家常川菜，节奏稳妥。"
               },
               {
-                name: "巫山纸包鱼（春熙路店）",
-                tag: "鲜香入味",
-                address: "成都市锦江区春熙路商圈（巫山纸包鱼）",
-                desc: "蒜香/麻辣纸包鱼配配菜，出餐快不拖沓。"
-              },
-              {
-                name: "红杏酒家 / 芙蓉凰",
-                tag: "老牌川菜酒楼",
-                address: "成都市锦江区红星路二段70号（成都春熙路IFS亚朵酒店）",
-                desc: "红杏鸡、鳝段粉丝等经典川味宴席菜。"
+                name: "巫山纸包鱼 / 红杏酒家",
+                address: "成都市锦江区红星路二段70号",
+                note: "春熙路周边备选，注意卡点取行李。"
               }
             ]
           },
           {
-            id: "d5-3",
+            id: "d5-s3",
             time: "13:20 - 18:00",
-            title: "前往成都双流国际机场 ➔ 乘 15:30 航班飞回广州",
-            category: "交通",
-            exactAddress: "成都市双流区机场南二路（成都双流国际机场T1/T2航站楼）",
-            transit: "13:20 酒店打车约 19km（30～35分钟）+ 飞行 2.5 小时",
-            deadline: "13:20 必须出发 · 15:30 起飞",
-            notes: "约 13:55 抵达成都双流国际机场办理值机与安检，搭乘 15:30 航班返程，18:00 顺利抵达广州白云国际机场，圆满结束旅程！"
+            startHour: 13.3,
+            endHour: 18.0,
+            name: "成都双流国际机场 ➔ 飞返广州白云机场",
+            tag: "15:30 起飞返程",
+            exactAddress: "成都市双流区空港一路",
+            placeHint: "成都双流国际机场",
+            transit: "13:20 酒店打车约 19km（30～35 分钟）抵达机场，约 14:00 值机安检，乘 15:30 航班飞往广州（18:00 抵达）",
+            hardDeadline: "13:20 必须出发 · 15:30 起飞",
+            notes: "带好双人拍下的景点照片与美好回忆，平安飞回广州！",
+            diningList: []
           }
         ]
       }
     ];
 
-    // =========================================================================
-    // 2. 状态管理与 localStorage 持久化
-    // =========================================================================
-    const STORAGE_KEY = "chengdu_jiuzhaigou_2026_completed_v2";
-    let activeDayFilter = 1; // 默认高亮显示 Day 1，支持 1~5 或 'all'
-    let completedSet = new Set();
+    const CORE_ANCHORS = [
+      { label: "成都春熙路IFS亚朵酒店（D1/D2/D3/D5）", address: "成都市锦江区红星路二段70号" },
+      { label: "全季酒店(九寨沟景区店)（D2晚入住）", address: "阿坝藏族羌族自治州九寨沟县漳扎镇沟口" },
+      { label: "成都东站（12/17 G5766 & 12/18 C5758）", address: "成都市成华区琼林四路" },
+      { label: "黄龙九寨站（12/18 C5758 返程站）", address: "阿坝藏族羌族自治州松潘县川主寺镇" },
+      { label: "三星堆博物馆（12/19 周六上午）", address: "德阳市广汉市西安路133号" },
+      { label: "锦江剧场（12/19 周六晚《芙蓉国粹》）", address: "成都市锦江区指挥街108号" },
+      { label: "成都双流国际机场（12/16 抵 & 12/20 返）", address: "成都市双流区空港一路" }
+    ];
 
-    function loadProgress() {
+    // =========================================================================
+    // 2. 状态管理（双人打卡 + 景点相片随笔 + 日期联动模式）
+    // =========================================================================
+    const STORAGE_KEY_STATE = "cdc_trip_2026_journal_state_v1";
+
+    let appState = {
+      activeTab: "auto", // '1'..'5' | 'album' | 'auto'
+      dateMode: "auto",  // 'auto' | '2026-12-16' .. '2026-12-20'
+      currentRole: "me", // 'me' | 'partner'
+      // checkins[stopId] = { me: boolean, partner: boolean, updatedAt: string }
+      checkins: {},
+      // photos[stopId] = [ { id, dataUrl, caption, uploadedAt, by } ]
+      photos: {}
+    };
+
+    function loadAppState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY_STATE);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            completedSet = new Set(parsed);
+          if (parsed && typeof parsed === "object") {
+            appState.dateMode = parsed.dateMode || "auto";
+            appState.currentRole = parsed.currentRole === "partner" ? "partner" : "me";
+            appState.checkins = parsed.checkins && typeof parsed.checkins === "object" ? parsed.checkins : {};
+            appState.photos = parsed.photos && typeof parsed.photos === "object" ? parsed.photos : {};
           }
         }
-      } catch (e) {
-        console.warn("无法读取本地存储进度:", e);
+      } catch (err) {
+        console.warn("读取本地记录簿失败:", err);
+      }
+      const selectEl = document.getElementById("sim-date-select");
+      if (selectEl) {
+        selectEl.value = appState.dateMode;
       }
     }
 
-    function saveProgress() {
+    function saveAppState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
-      } catch (e) {
-        console.warn("无法保存本地存储进度:", e);
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(appState));
+      } catch (err) {
+        console.warn("保存本地记录簿失败（可能是照片较多超出浏览器存储配额）:", err);
+        showToast("照片存储空间接近上限，建议先导出备份或清理旧照片");
       }
+    }
+
+    // 计算当前联动日期（YYYY-MM-DD）与当前小时（0~23.99）
+    function getEffectiveDateTime() {
+      const now = new Date();
+      const realHour = now.getHours() + now.getMinutes() / 60;
+
+      if (appState.dateMode !== "auto") {
+        // 模拟某一天时，默认给一个上午/白天时段（如 10:30），方便体验当日节点高亮
+        return {
+          dateStr: appState.dateMode,
+          hour: 10.5,
+          isSimulated: true
+        };
+      }
+
+      // 格式化本地系统日期 YYYY-MM-DD
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const todayStr = `${y}-${m}-${d}`;
+
+      return {
+        dateStr: todayStr,
+        hour: realHour,
+        isSimulated: false
+      };
+    }
+
+    // 找到“今天几号我就在那里”对应的 Day 对象与当前建议所在 Stop 对象
+    function resolveCurrentLocationLinkage() {
+      const { dateStr, hour, isSimulated } = getEffectiveDateTime();
+      const matchedDay = TRIP_DAYS.find(d => d.dateStr === dateStr);
+
+      if (!matchedDay) {
+        const isBefore = dateStr < "2026-12-16";
+        return {
+          inTrip: false,
+          isBefore,
+          dateStr,
+          isSimulated,
+          day: TRIP_DAYS[0],
+          currentStop: TRIP_DAYS[0].stops[0],
+          badgeText: isSimulated
+            ? `${dateStr} (模拟)`
+            : isBefore
+              ? `今日 ${dateStr} · 待出发(12/16起)`
+              : `今日 ${dateStr} · 旅程已圆满`,
+          bannerText: isBefore
+            ? `距离 12/16 成都出发还有准备期 · 默认展示 Day 1 (12/16) 动线`
+            : `已结束 12/16–12/20 行程 · 可切换日期回顾双人相册与打卡`
+        };
+      }
+
+      // 在当天 stops 中寻找当前时间段所在的点，或第一个尚未双人完成的点
+      let activeStop = matchedDay.stops.find(s => hour >= s.startHour && hour <= s.endHour);
+      if (!activeStop) {
+        activeStop = matchedDay.stops.find(s => {
+          const c = appState.checkins[s.id] || {};
+          return !(c.me && c.partner);
+        }) || matchedDay.stops[matchedDay.stops.length - 1];
+      }
+
+      return {
+        inTrip: true,
+        isBefore: false,
+        dateStr,
+        isSimulated,
+        day: matchedDay,
+        currentStop: activeStop,
+        badgeText: `${matchedDay.shortLabel} (${matchedDay.dateLabel})${isSimulated ? " · 模拟联动" : " · 今日联动"}`,
+        bannerText: `今天 ${matchedDay.dateLabel} · 你们正在【${activeStop.name}】 (${activeStop.exactAddress})`
+      };
     }
 
     // =========================================================================
-    // 3. 100% 沙盒安全的精确地址复制逻辑 & Toast 提示
+    // 3. 安全复制地址逻辑（离屏 textarea 隔离选区，绝不误复制整页）
     // =========================================================================
     let toastTimer = null;
-    function showToast(message) {
-      const toastEl = document.getElementById("toast");
-      const msgEl = document.getElementById("toast-message");
-      msgEl.textContent = message;
-      toastEl.classList.remove("opacity-0", "translate-y-2");
-      toastEl.classList.add("opacity-100", "translate-y-0");
-
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toastEl.classList.remove("opacity-100", "translate-y-0");
-        toastEl.classList.add("opacity-0", "translate-y-2");
-      }, 3200);
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 3000);
     }
 
-    /**
-     * 专用于复制精确地址的函数：
-     * 使用离屏只读 textarea 隔离选区，彻底避免沙盒 iframe 误复制整个网页正文的问题
-     */
-    window.copyExactAddress = function(exactText, buttonEl) {
-      if (!exactText) return;
-
-      // 先清除页面上任何现有的用户选区，防止干扰
+    window.copyAddressText = function(text, btnEl) {
+      if (!text) return;
       try {
-        const selection = window.getSelection();
-        if (selection) {
-          selection.removeAllRanges();
-        }
+        const sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
       } catch (e) {}
 
-      // 创建离屏隐藏 textarea 仅包含精确地址
-      const textarea = document.createElement("textarea");
-      textarea.value = exactText;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.top = "0";
-      textarea.style.left = "-9999px";
-      textarea.style.width = "2em";
-      textarea.style.height = "2em";
-      textarea.style.padding = "0";
-      textarea.style.border = "none";
-      textarea.style.outline = "none";
-      textarea.style.boxShadow = "none";
-      textarea.style.background = "transparent";
-      textarea.style.opacity = "0";
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, 99999);
 
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      textarea.setSelectionRange(0, 99999);
-
-      let execOk = false;
+      let copied = false;
       try {
-        execOk = document.execCommand("copy");
-      } catch (err) {
-        execOk = false;
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(ta);
+
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
       }
 
-      document.body.removeChild(textarea);
+      if (btnEl && btnEl.tagName === "BUTTON") {
+        const prevHtml = btnEl.getAttribute("data-prev-html") || btnEl.innerHTML;
+        const prevClass = btnEl.getAttribute("data-prev-class") || btnEl.className;
+        btnEl.setAttribute("data-prev-html", prevHtml);
+        btnEl.setAttribute("data-prev-class", prevClass);
 
-      // 若现代剪贴板 API 可用也静默同步写入一次（不阻塞、不报错）
-      if (!execOk && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        navigator.clipboard.writeText(exactText).catch(() => {});
+        btnEl.innerHTML = `<span>✓ 已复制</span>`;
+        btnEl.className = "tap-highlight-none shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold transition-all";
+
+        if (btnEl._timer) clearTimeout(btnEl._timer);
+        btnEl._timer = setTimeout(() => {
+          btnEl.innerHTML = prevHtml;
+          btnEl.className = prevClass;
+        }, 2000);
       }
 
-      // 按钮视觉状态变为绿色 ✓ 已复制
-      if (buttonEl && buttonEl.tagName === "BUTTON") {
-        const originalHtml = buttonEl.getAttribute("data-orig-html") || buttonEl.innerHTML;
-        const originalClass = buttonEl.getAttribute("data-orig-class") || buttonEl.className;
-        buttonEl.setAttribute("data-orig-html", originalHtml);
-        buttonEl.setAttribute("data-orig-class", originalClass);
+      showToast(`已复制地址：${text}`);
+    };
 
-        buttonEl.innerHTML = `
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-          <span>✓ 已复制</span>
-        `;
-        buttonEl.className = "tap-highlight-none shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white border border-emerald-600 text-xs font-bold shadow-2xs transition-all";
+    function escapeJsStr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
 
-        if (buttonEl._resetTimer) clearTimeout(buttonEl._resetTimer);
-        buttonEl._resetTimer = setTimeout(() => {
-          buttonEl.innerHTML = originalHtml;
-          buttonEl.className = originalClass;
-        }, 2200);
+    // =========================================================================
+    // 4. 双人打卡 ("我们两个人"打卡) & 进度计算
+    // =========================================================================
+    function getStopCheckin(stopId) {
+      const c = appState.checkins[stopId] || {};
+      return {
+        me: Boolean(c.me),
+        partner: Boolean(c.partner),
+        updatedAt: c.updatedAt || ""
+      };
+    }
+
+    function updateCheckinState(stopId, patch) {
+      const prev = getStopCheckin(stopId);
+      appState.checkins[stopId] = {
+        me: patch.me !== undefined ? patch.me : prev.me,
+        partner: patch.partner !== undefined ? patch.partner : prev.partner,
+        updatedAt: new Date().toISOString()
+      };
+      saveAppState();
+      renderAll();
+    }
+
+    window.togglePersonCheckin = function(stopId, personKey) {
+      const current = getStopCheckin(stopId);
+      const nextVal = !current[personKey];
+      updateCheckinState(stopId, { [personKey]: nextVal });
+      const whoLabel = personKey === "me" ? "我" : "TA";
+      showToast(nextVal ? `${whoLabel}已在此打卡！` : `已取消${whoLabel}的打卡`);
+    };
+
+    window.toggleCoupleBothCheckin = function(stopId) {
+      const current = getStopCheckin(stopId);
+      const bothNow = current.me && current.partner;
+      const target = !bothNow;
+      updateCheckinState(stopId, { me: target, partner: target });
+      showToast(target ? "我们两个人已双人打卡！" : "已取消双人打卡");
+    };
+
+    window.quickRoleCheckin = function(stopId) {
+      const role = appState.currentRole || "me";
+      window.togglePersonCheckin(stopId, role);
+    };
+
+    function getTotalPhotoCount() {
+      return Object.values(appState.photos).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+    }
+
+    function updateProgressSummary() {
+      let totalSteps = 0;
+      let doneUnits = 0; // 每个站点有“我”和“TA”两个打卡单元
+
+      TRIP_DAYS.forEach(day => {
+        day.stops.forEach(stop => {
+          totalSteps += 2;
+          const c = getStopCheckin(stop.id);
+          if (c.me) doneUnits += 1;
+          if (c.partner) doneUnits += 1;
+        });
+      });
+
+      const pct = totalSteps > 0 ? Math.round((doneUnits / totalSteps) * 100) : 0;
+      const bar = document.getElementById("overall-progress-bar");
+      const text = document.getElementById("overall-progress-text");
+      const photoBadge = document.getElementById("header-photo-count");
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (text) text.textContent = `双人进度 ${doneUnits}/${totalSteps} (${pct}%)`;
+      if (photoBadge) photoBadge.textContent = String(getTotalPhotoCount());
+    }
+
+    // =========================================================================
+    // 5. 客户端照片压缩上传与旅行记录簿相册
+    // =========================================================================
+    function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            let targetW = img.width;
+            let targetH = img.height;
+            if (targetW > maxWidth) {
+              targetH = Math.round((targetH * maxWidth) / targetW);
+              targetW = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              reject(new Error("Canvas 初始化失败"));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            try {
+              const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+              resolve(compressedDataUrl);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = () => reject(new Error("图片解析失败"));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error("文件读取失败"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleStopPhotosUpload = async function(stopId, inputEl) {
+      const files = Array.from(inputEl.files || []);
+      if (!files.length) return;
+
+      showToast(`正在压缩并保存 ${files.length} 张照片...`);
+      if (!Array.isArray(appState.photos[stopId])) {
+        appState.photos[stopId] = [];
       }
 
-      // 在底部 Toast 中完整亮出刚复制的精确地址，方便肉眼核对
-      showToast(`已复制打车地址：${exactText}`);
+      let successCount = 0;
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        try {
+          const dataUrl = await compressImageFile(file, 1000, 0.78);
+          appState.photos[stopId].push({
+            id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            dataUrl,
+            caption: "",
+            uploadedAt: new Date().toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }),
+            by: appState.currentRole === "partner" ? "TA" : "我"
+          });
+          successCount += 1;
+        } catch (err) {
+          console.warn("单张照片处理失败:", err);
+        }
+      }
+
+      inputEl.value = "";
+      saveAppState();
+      renderAll();
+
+      if (successCount > 0) {
+        showToast(`已存入 ${successCount} 张照片到旅行记录簿！`);
+      } else {
+        showToast("未能处理所选图片，请换一张照片试试");
+      }
+    };
+
+    let activePhotoCtx = { stopId: null, photoId: null };
+
+    window.openPhotoDetail = function(stopId, photoId) {
+      const list = appState.photos[stopId] || [];
+      const photo = list.find(p => p.id === photoId);
+      const stopInfo = findStopById(stopId);
+      if (!photo) return;
+
+      activePhotoCtx = { stopId, photoId };
+      document.getElementById("photo-modal-stop-title").textContent = stopInfo ? stopInfo.stop.name : "景点合影";
+      document.getElementById("photo-modal-meta").textContent = `${stopInfo ? stopInfo.day.dateLabel : ""} · 由「${photo.by || "我们"}」记录于 ${photo.uploadedAt || ""}`;
+      document.getElementById("photo-modal-img").src = photo.dataUrl;
+      document.getElementById("photo-caption-input").value = photo.caption || "";
+
+      document.getElementById("photo-save-caption-btn").onclick = () => {
+        const newCaption = document.getElementById("photo-caption-input").value.trim();
+        photo.caption = newCaption;
+        saveAppState();
+        renderAll();
+        closeModal("photo-detail-modal");
+        showToast("已保存旅行随笔！");
+      };
+
+      document.getElementById("photo-delete-btn").onclick = () => {
+        appState.photos[stopId] = (appState.photos[stopId] || []).filter(p => p.id !== photoId);
+        saveAppState();
+        renderAll();
+        closeModal("photo-detail-modal");
+        showToast("已删除该照片");
+      };
+
+      openModal("photo-detail-modal");
+    };
+
+    function findStopById(stopId) {
+      for (const day of TRIP_DAYS) {
+        const stop = day.stops.find(s => s.id === stopId);
+        if (stop) return { day, stop };
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 6. 五张手绘路线图灯箱预览 & 回退占位提示
+    // =========================================================================
+    window.openMapLightbox = function(imgSrc, title, subtitle) {
+      const imgEl = document.getElementById("lightbox-img");
+      imgEl.src = imgSrc;
+      imgEl.style.transform = "scale(1)";
+      imgEl.dataset.zoomed = "0";
+      document.getElementById("lightbox-title").textContent = title;
+      document.getElementById("lightbox-subtitle").textContent = subtitle;
+      openModal("image-lightbox");
+    };
+
+    window.closeLightbox = function() {
+      closeModal("image-lightbox");
+    };
+
+    window.toggleLightboxScale = function(imgEl) {
+      const isZoomed = imgEl.dataset.zoomed === "1";
+      if (isZoomed) {
+        imgEl.style.transform = "scale(1)";
+        imgEl.dataset.zoomed = "0";
+        imgEl.classList.remove("cursor-zoom-out");
+        imgEl.classList.add("cursor-zoom-in");
+      } else {
+        imgEl.style.transform = "scale(1.55)";
+        imgEl.dataset.zoomed = "1";
+        imgEl.classList.remove("cursor-zoom-in");
+        imgEl.classList.add("cursor-zoom-out");
+      }
+    };
+
+    window.handleMapImageError = function(imgEl, mapName, dayLabel) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      imgEl.classList.add("hidden");
+      const fallbackId = `fallback-${mapName}`;
+      if (document.getElementById(fallbackId)) return;
+
+      const box = document.createElement("div");
+      box.id = fallbackId;
+      box.className = "p-4 rounded-xl bg-amber-50/90 border border-dashed border-amber-300 text-xs text-slate-700 space-y-1.5";
+      box.innerHTML = `
+        <div class="font-bold text-amber-900">🗺️ 手绘动线图文件：${mapName}（${dayLabel}）</div>
+        <p class="leading-relaxed">当前尚未检测到同目录下的 <code class="px-1 py-0.5 bg-white rounded border">${mapName}</code> 图片。部署到 GitHub Pages（如 <code class="px-1 py-0.5 bg-white rounded border">chengdu-trip</code> 仓库）时，请把 <code class="px-1 py-0.5 bg-white rounded border">20261216.jpg</code> 至 <code class="px-1 py-0.5 bg-white rounded border">20261220.jpg</code> 与 <code class="px-1 py-0.5 bg-white rounded border">index.html</code> 放在同一根目录即可自动显示。</p>
+      `;
+      parent.appendChild(box);
     };
 
     // =========================================================================
-    // 4. 界面渲染逻辑
+    // 7. 微信进度码导出/导入 & JSON 备份 & 重置
     // =========================================================================
-    function getCategoryBadgeClass(category) {
-      if (category.includes("餐饮") || category.includes("茶饮")) {
-        return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    window.setActiveRole = function(role) {
+      appState.currentRole = role === "partner" ? "partner" : "me";
+      saveAppState();
+      updateRoleButtonsUI();
+      showToast(appState.currentRole === "me" ? "已切换为「我 (Person A)」视角" : "已切换为「TA (Person B)」视角");
+    };
+
+    function updateRoleButtonsUI() {
+      const btnMe = document.getElementById("role-btn-me");
+      const btnPartner = document.getElementById("role-btn-partner");
+      if (!btnMe || !btnPartner) return;
+
+      if (appState.currentRole === "me") {
+        btnMe.className = "p-2.5 rounded-xl border-2 border-rose-600 bg-rose-600 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow-xs";
+        btnPartner.className = "p-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs transition-all flex items-center justify-center gap-1.5";
+      } else {
+        btnPartner.className = "p-2.5 rounded-xl border-2 border-rose-600 bg-rose-600 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow-xs";
+        btnMe.className = "p-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs transition-all flex items-center justify-center gap-1.5";
       }
-      if (category.includes("交通") || category.includes("住宿")) {
-        return "bg-blue-50 text-blue-700 border-blue-200";
-      }
-      if (category.includes("演出")) {
-        return "bg-purple-50 text-purple-700 border-purple-200";
-      }
-      return "bg-slate-100 text-slate-700 border-slate-200";
     }
 
-    function updateProgressBar() {
-      const totalItems = ITINERARY_DATA.reduce((acc, day) => acc + day.items.length, 0);
-      const completedCount = completedSet.size;
-      const pct = totalItems > 0 ? Math.round((completedCount / totalItems) * 100) : 0;
+    window.generateAndCopySyncCode = function(btnEl) {
+      const compactCheckins = {};
+      Object.keys(appState.checkins).forEach(k => {
+        const c = appState.checkins[k];
+        if (c && (c.me || c.partner)) {
+          compactCheckins[k] = `${c.me ? 1 : 0}${c.partner ? 1 : 0}`;
+        }
+      });
+      const payload = {
+        v: 1,
+        trip: "CDC-trip",
+        c: compactCheckins
+      };
+      const jsonStr = JSON.stringify(payload);
+      // UTF-8 安全 Base64 编码
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      const code = "CDCTRIP1:" + btoa(bin);
 
-      const bar = document.getElementById("progress-bar");
-      const text = document.getElementById("progress-text");
-      if (bar) bar.style.width = `${pct}%`;
-      if (text) text.textContent = `已完成 ${completedCount} / ${totalItems} 项 (${pct}%)`;
+      const box = document.getElementById("sync-code-box");
+      if (box) {
+        box.value = code;
+      }
+      window.copyAddressText(code, btnEl);
+    };
+
+    window.importSyncCode = function() {
+      const box = document.getElementById("sync-code-box");
+      if (!box) return;
+      const raw = box.value.trim();
+      if (!raw) {
+        showToast("请先粘贴对方发来的进度码");
+        return;
+      }
+
+      try {
+        const clean = raw.startsWith("CDCTRIP1:") ? raw.slice("CDCTRIP1:".length) : raw;
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(bytes);
+        const parsed = JSON.parse(jsonStr);
+
+        if (!parsed || !parsed.c || typeof parsed.c !== "object") {
+          throw new Error("进度码格式不正确");
+        }
+
+        // 合并双方打卡状态（双方任一方已打卡则保留已打卡）
+        Object.entries(parsed.c).forEach(([stopId, flags]) => {
+          const strFlags = String(flags);
+          const remoteMe = strFlags[0] === "1";
+          const remotePartner = strFlags[1] === "1";
+          const local = getStopCheckin(stopId);
+          appState.checkins[stopId] = {
+            me: local.me || remoteMe,
+            partner: local.partner || remotePartner,
+            updatedAt: new Date().toISOString()
+          };
+        });
+
+        saveAppState();
+        renderAll();
+        showToast("已成功同步并合并双人打卡进度！");
+      } catch (err) {
+        showToast("进度码解析失败，请确认复制完整");
+      }
+    };
+
+    window.exportJournalJson = function() {
+      try {
+        const backup = {
+          exportedAt: new Date().toISOString(),
+          trip: "成都 · 九寨沟 5日双人旅行记录簿 (2026-12-16 ~ 2026-12-20)",
+          state: appState
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `CDC-trip-记录簿备份-2026.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("已导出旅行记录簿 JSON 备份文件");
+      } catch (err) {
+        showToast("导出备份失败，请稍后重试");
+      }
+    };
+
+    window.confirmResetAll = function() {
+      appState.checkins = {};
+      appState.photos = {};
+      saveAppState();
+      closeModal("reset-modal");
+      renderAll();
+      showToast("已清空打卡与照片记录");
+    };
+
+    // =========================================================================
+    // 8. 页面渲染（日期联动、手绘动线图、双人打卡卡、照片网格、相册记录簿）
+    // =========================================================================
+    window.handleDateModeChange = function(mode) {
+      appState.dateMode = mode;
+      if (mode !== "auto") {
+        const dayObj = TRIP_DAYS.find(d => d.dateStr === mode);
+        if (dayObj) {
+          appState.activeTab = String(dayObj.dayId);
+        }
+      } else {
+        appState.activeTab = "auto";
+      }
+      saveAppState();
+      renderAll();
+      const info = resolveCurrentLocationLinkage();
+      showToast(info.bannerText);
+    };
+
+    window.jumpToCurrentStop = function() {
+      const info = resolveCurrentLocationLinkage();
+      appState.activeTab = String(info.day.dayId);
+      renderAll();
+
+      setTimeout(() => {
+        const targetCard = document.getElementById(`stop-card-${info.currentStop.id}`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          showToast(`已定位到：${info.currentStop.name}`);
+        }
+      }, 80);
+    };
+
+    window.selectDayTab = function(tabKey) {
+      appState.activeTab = String(tabKey);
+      renderTabs();
+      renderMainView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    function renderLocationHeader() {
+      const info = resolveCurrentLocationLinkage();
+      const badge = document.getElementById("live-date-badge");
+      const locText = document.getElementById("location-linkage-text");
+      if (badge) badge.textContent = info.badgeText;
+      if (locText) locText.textContent = info.bannerText;
     }
 
     function renderTabs() {
-      const tabsContainer = document.getElementById("day-tabs");
-      const tabs = [
-        ...ITINERARY_DATA.map(d => ({ id: d.dayId, label: d.shortLabel, sub: d.dateLabel })),
-        { id: "all", label: "全部总览", sub: "5日全表" }
-      ];
+      const info = resolveCurrentLocationLinkage();
+      const currentEffectiveDayId = appState.activeTab === "auto"
+        ? String(info.day.dayId)
+        : appState.activeTab;
 
-      tabsContainer.innerHTML = tabs.map(tab => {
-        const isActive = activeDayFilter === tab.id;
-        let dayDoneBadge = "";
-        if (typeof tab.id === "number") {
-          const dayObj = ITINERARY_DATA.find(d => d.dayId === tab.id);
-          const allDone = dayObj && dayObj.items.every(i => completedSet.has(i.id));
-          if (allDone) {
-            dayDoneBadge = `<span class="ml-1 inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>`;
-          }
-        }
+      const tabsEl = document.getElementById("day-tabs");
+      if (!tabsEl) return;
+
+      const dayTabButtons = TRIP_DAYS.map(d => {
+        const isSelected = currentEffectiveDayId === String(d.dayId);
+        const isTodayDay = info.inTrip && info.day.dayId === d.dayId;
+        const dayPhotos = d.stops.reduce((acc, s) => acc + ((appState.photos[s.id] || []).length), 0);
 
         return `
           <button
             type="button"
-            onclick="selectDayTab(${typeof tab.id === 'number' ? tab.id : `'all'`})"
-            class="tap-highlight-none shrink-0 px-3.5 py-2 rounded-xl text-left transition-all border ${
-              isActive
-                ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+            onclick="selectDayTab('${d.dayId}')"
+            class="tap-highlight-none shrink-0 px-3 py-2 rounded-xl border text-left transition-all ${
+              isSelected
+                ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+                : "bg-amber-50/50 text-slate-800 border-amber-200/80 hover:bg-amber-100/70"
             }"
           >
-            <div class="text-xs sm:text-sm font-bold flex items-center">
-              <span>${tab.label}</span>
-              ${dayDoneBadge}
+            <div class="text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>${d.shortLabel}</span>
+              ${isTodayDay ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${isSelected ? "bg-rose-500 text-white" : "bg-rose-100 text-rose-700"}">今天</span>` : ""}
+              ${dayPhotos > 0 ? `<span class="text-[10px] opacity-80">📷${dayPhotos}</span>` : ""}
             </div>
-            <div class="text-[11px] mt-0.5 ${isActive ? "text-slate-300" : "text-slate-500"}">
-              ${tab.sub}
+            <div class="text-[11px] mt-0.5 ${isSelected ? "text-slate-300" : "text-slate-500"}">
+              ${d.dateLabel}
             </div>
           </button>
         `;
       }).join("");
+
+      const albumSelected = currentEffectiveDayId === "album";
+      const albumButton = `
+        <button
+          type="button"
+          onclick="selectDayTab('album')"
+          class="tap-highlight-none shrink-0 px-3 py-2 rounded-xl border text-left transition-all ${
+            albumSelected
+              ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+              : "bg-rose-50/70 text-rose-900 border-rose-200 hover:bg-rose-100"
+          }"
+        >
+          <div class="text-xs sm:text-sm font-bold">📖 记录簿相册</div>
+          <div class="text-[11px] mt-0.5 ${albumSelected ? "text-rose-100" : "text-rose-700"}">
+            共 ${getTotalPhotoCount()} 张合影
+          </div>
+        </button>
+      `;
+
+      tabsEl.innerHTML = dayTabButtons + albumButton;
     }
 
-    function renderYRouteWidget() {
-      return `
-        <div class="bg-gradient-to-br from-emerald-50 via-white to-blue-50 border border-emerald-200 rounded-2xl p-4 shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">九寨沟专属动线</span>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900">不累人 Y 字形游览攻略</h3>
+    function renderDaySection(day, linkageInfo) {
+      const isCurrentDay = linkageInfo.inTrip && linkageInfo.day.dayId === day.dayId;
+      const currentStopId = isCurrentDay ? linkageInfo.currentStop.id : null;
+
+      // 计算当日双人打卡进度
+      let dayTotalUnits = day.stops.length * 2;
+      let dayDoneUnits = 0;
+      day.stops.forEach(s => {
+        const c = getStopCheckin(s.id);
+        if (c.me) dayDoneUnits += 1;
+        if (c.partner) dayDoneUnits += 1;
+      });
+      const dayPct = dayTotalUnits > 0 ? Math.round((dayDoneUnits / dayTotalUnits) * 100) : 0;
+
+      const stopsHtml = day.stops.map((stop, idx) => {
+        const c = getStopCheckin(stop.id);
+        const bothDone = c.me && c.partner;
+        const isHereNow = stop.id === currentStopId;
+        const stopPhotos = appState.photos[stop.id] || [];
+        const safeAddr = escapeJsStr(stop.exactAddress);
+
+        const diningHtml = stop.diningList && stop.diningList.length > 0
+          ? `<div class="mt-3 pt-3 border-t border-amber-100 space-y-2">
+               <div class="text-xs font-bold text-amber-900">🍽️ 顺路美食 & 饮品甜品参考（可一键复制地址）</div>
+               ${stop.diningList.map(dItem => {
+                 const safeDAddr = escapeJsStr(dItem.address);
+                 return `
+                   <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 flex items-start justify-between gap-2">
+                     <div class="min-w-0">
+                       <div class="text-xs sm:text-sm font-bold text-slate-900">${dItem.name}</div>
+                       <div class="text-[11px] text-slate-600 mt-0.5">${dItem.note}</div>
+                       <div class="text-[11px] text-slate-700 font-medium mt-0.5 break-all">📍 ${dItem.address}</div>
+                     </div>
+                     <button
+                       type="button"
+                       onclick="copyAddressText('${safeDAddr}', this)"
+                       class="tap-highlight-none shrink-0 px-2 py-1 rounded-lg bg-white hover:bg-amber-600 hover:text-white text-amber-800 border border-amber-300 text-[11px] font-bold transition-colors"
+                     >
+                       复制地址
+                     </button>
+                   </div>
+                 `;
+               }).join("")}
+             </div>`
+          : "";
+
+        const photosStripHtml = `
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-slate-700">
+                📸 景点合影与随笔 (${stopPhotos.length} 张)
+              </span>
+              <label class="tap-highlight-none cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold shadow-2xs transition-all">
+                <span>+ 上传照片</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  class="hidden"
+                  onchange="handleStopPhotosUpload('${stop.id}', this)"
+                />
+              </label>
             </div>
-            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
-              口诀：进沟坐左侧 · 出沟坐右侧
-            </span>
+
+            ${stopPhotos.length > 0 ? `
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                ${stopPhotos.map(p => `
+                  <div
+                    onclick="openPhotoDetail('${stop.id}', '${p.id}')"
+                    class="group relative aspect-square rounded-xl overflow-hidden border border-slate-200 bg-slate-100 cursor-pointer shadow-2xs"
+                  >
+                    <img src="${p.dataUrl}" alt="${stop.name}照片" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+                    <div class="inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-1.5 text-white">
+                      <div class="text-[10px] font-semibold truncate">${p.caption || (p.by + "的打卡照")}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `
+              <div class="text-[11px] text-slate-400 bg-slate-50/80 border border-dashed border-slate-200 rounded-xl py-2.5 px-3 text-center">
+                还没有上传这一站的合影，拍完照点右上角「+ 上传照片」记录进旅行簿吧
+              </div>
+            `}
+          </div>
+        `;
+
+        return `
+          <article
+            id="stop-card-${stop.id}"
+            class="rounded-2xl p-4 sm:p-5 border transition-all ${
+              isHereNow
+                ? "bg-white border-2 border-rose-500 shadow-md ring-4 ring-rose-100/80"
+                : bothDone
+                  ? "bg-emerald-50/35 border-emerald-200"
+                  : "bg-white border-amber-200/80 shadow-xs"
+            }"
+          >
+            <!-- 所在联动高亮条 + 时间段 -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${isHereNow ? `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs font-bold shadow-2xs">
+                    <span>📍 我们现在就在这里</span>
+                  </span>
+                ` : ""}
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold tabular-nums">
+                  ${idx + 1}. ${stop.time}
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold">
+                  ${stop.tag}
+                </span>
+              </div>
+
+              ${stop.hardDeadline ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+                  ⏰ ${stop.hardDeadline}
+                </span>
+              ` : ""}
+            </div>
+
+            <!-- 站点名称 -->
+            <h3 class="mt-2.5 text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${stop.name}
+            </h3>
+
+            <!-- 精确街道地址 + 一键复制 -->
+            <div class="mt-2 bg-slate-50 border border-slate-200/90 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-sky-700">📌 精确地址（${stop.placeHint}）</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 break-all">${stop.exactAddress}</div>
+              </div>
+              <button
+                type="button"
+                onclick="copyAddressText('${safeAddr}', this)"
+                class="tap-highlight-none shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-sky-600 hover:text-white text-sky-700 border border-sky-300 text-xs font-bold transition-colors"
+              >
+                <span>复制地址</span>
+              </button>
+            </div>
+
+            <!-- 交通与说明 -->
+            <div class="mt-2 text-xs sm:text-sm text-slate-700 font-medium flex items-start gap-1.5">
+              <span class="shrink-0">🚕</span>
+              <span>${stop.transit}</span>
+            </div>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ${stop.notes}
+            </p>
+
+            <!-- 双人打卡控制区 (“我们两个人”打卡) -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="togglePersonCheckin('${stop.id}', 'me')"
+                  class="tap-highlight-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+                    c.me
+                      ? "bg-sky-600 text-white border-sky-600 shadow-2xs"
+                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                  }"
+                >
+                  <span>${c.me ? "✓" : "○"}</span>
+                  <span>我已打卡</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="togglePersonCheckin('${stop.id}', 'partner')"
+                  class="tap-highlight-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+                    c.partner
+                      ? "bg-rose-600 text-white border-rose-600 shadow-2xs"
+                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                  }"
+                >
+                  <span>${c.partner ? "✓" : "○"}</span>
+                  <span>TA已打卡</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onclick="toggleCoupleBothCheckin('${stop.id}')"
+                class="tap-highlight-none inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+                  bothDone
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                    : "bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300"
+                }"
+              >
+                <span>💑</span>
+                <span>${bothDone ? "双人已打卡 ✓" : "双人一起打卡"}</span>
+              </button>
+            </div>
+
+            <!-- 顺路美食/甜品参考 -->
+            ${diningHtml}
+
+            <!-- 景点相片上传与缩略图 -->
+            ${photosStripHtml}
+          </article>
+        `;
+      }).join("");
+
+      return `
+        <section class="space-y-4">
+          <!-- 当日概览 + 进度条 -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-bold">
+                    ${day.shortLabel} · ${day.dateLabel}
+                  </span>
+                  ${isCurrentDay ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">今天就在这一天</span>` : ""}
+                </div>
+                <h2 class="text-base sm:text-xl font-bold text-slate-900 mt-1.5">${day.theme}</h2>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-slate-700 tabular-nums">当日双人打卡 ${dayPct}%</div>
+                <div class="text-[11px] text-slate-500">${dayDoneUnits} / ${dayTotalUnits} 项</div>
+              </div>
+            </div>
+
+            <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">${day.summary}</p>
+            <div class="mt-2.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/70 text-xs text-amber-950 flex items-start gap-1.5">
+              <span class="shrink-0">💡</span>
+              <span>${day.tip}</span>
+            </div>
           </div>
 
-          <!-- 交互步骤切换按钮 -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3" id="y-route-steps">
-            <button type="button" onclick="selectYStep(0)" data-ystep="0" class="y-step-btn active-ystep text-left p-2.5 rounded-xl border border-emerald-500 bg-emerald-600 text-white transition-all">
-              <div class="text-[11px] opacity-90 font-semibold">① 上午 · 右线</div>
-              <div class="text-xs sm:text-sm font-bold mt-0.5">日则沟精华</div>
-            </button>
-            <button type="button" onclick="selectYStep(1)" data-ystep="1" class="y-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-all">
-              <div class="text-[11px] text-slate-500 font-semibold">② 中午 · 枢纽</div>
-              <div class="text-xs sm:text-sm font-bold mt-0.5">诺日朗中心</div>
-            </button>
-            <button type="button" onclick="selectYStep(2)" data-ystep="2" class="y-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-all">
-              <div class="text-[11px] text-slate-500 font-semibold">③ 下午 · 左线</div>
-              <div class="text-xs sm:text-sm font-bold mt-0.5">则查洼沟</div>
-            </button>
-            <button type="button" onclick="selectYStep(3)" data-ystep="3" class="y-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-all">
-              <div class="text-[11px] text-slate-500 font-semibold">④ 下午 · 下线</div>
-              <div class="text-xs sm:text-sm font-bold mt-0.5">树正沟出沟</div>
-            </button>
+          <!-- 当日手绘路线图卡片 (20261216.jpg ~ 20261220.jpg) -->
+          <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-amber-200/80 shadow-xs">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">🗺️ ${day.shortLabel} 手绘行程动线图</h3>
+                <p class="text-[11px] text-slate-500">点击图片可全屏放大查看文字细节（文件：${day.mapImage}）</p>
+              </div>
+              <button
+                type="button"
+                onclick="openMapLightbox('${day.mapImage}', '${day.shortLabel}（${day.dateLabel}）· ${day.theme}', '${day.mapImage}')"
+                class="tap-highlight-none shrink-0 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition-colors"
+              >
+                🔍 放大看图
+              </button>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-amber-200/70 bg-[#FAF7F2]">
+              <img
+                src="${day.mapImage}"
+                alt="${day.shortLabel}手绘动线图 (${day.mapImage})"
+                onclick="openMapLightbox('${day.mapImage}', '${day.shortLabel}（${day.dateLabel}）· ${day.theme}', '${day.mapImage}')"
+                onerror="handleMapImageError(this, '${day.mapImage}', '${day.shortLabel} ${day.dateLabel}')"
+                class="w-full max-h-[460px] object-contain mx-auto cursor-zoom-in"
+              />
+            </div>
           </div>
 
-          <!-- 步骤详情面板 -->
-          <div id="y-route-detail" class="bg-white rounded-xl p-3.5 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <div class="font-bold text-emerald-800 mb-1">① 上午右线日则沟（观光车上行坐左侧）：</div>
-            <p>直达冬季最高开放点 <strong class="text-slate-900">箭竹海 (09:00)</strong> → 沿木栈道轻松下行经 <strong class="text-slate-900">熊猫海</strong> → <strong class="text-emerald-700">五花海 (10:00光线最佳精华点)</strong> → <strong class="text-slate-900">珍珠滩 & 珍珠滩瀑布</strong> → 经 <strong class="text-slate-900">镜海</strong> 乘车返回诺日朗中心站。</p>
+          <!-- 当日各站打卡与相片列表 -->
+          <div class="space-y-3.5">
+            ${stopsHtml}
           </div>
-        </div>
+        </section>
       `;
     }
 
-    const Y_ROUTE_DETAILS = [
-      {
-        title: "① 上午右线日则沟（观光车上行坐左侧）：",
-        body: `直达冬季最高开放点 <strong class="text-slate-900">箭竹海 (09:00)</strong> → 沿木栈道轻松下行经 <strong class="text-slate-900">熊猫海</strong> → <strong class="text-emerald-700">五花海 (10:00光线最佳精华点)</strong> → <strong class="text-slate-900">珍珠滩 & 珍珠滩瀑布</strong> → 经 <strong class="text-slate-900">镜海</strong> 乘车返回诺日朗中心站。`
-      },
-      {
-        title: "② 中午诺日朗中心站 (11:30 - 12:30)：",
-        body: `Y字形交通枢纽，吃提前准备的 <strong class="text-amber-700">自带自热米饭 / 热食 + 保温杯热水</strong>（景区内藏寨无商业炒菜餐馆），休整后步行观赏壮观的 <strong class="text-slate-900">诺日朗冰瀑</strong>。`
-      },
-      {
-        title: "③ 下午左线则查洼沟：",
-        body: `从诺日朗中心乘观光车直达高点 <strong class="text-slate-900">长海</strong>（观赏雪山冰湖）→ 沿栈道下行约 15 分钟至 <strong class="text-blue-700">五彩池</strong>（冬季湛蓝通透、不易结冰）→ 乘车返回诺日朗中心。`
-      },
-      {
-        title: "④ 下午下行树正沟（观光车下行坐右侧）：",
-        body: `乘下行观光车依次观赏 <strong class="text-slate-900">犀牛海 → 老虎海 → 树正群海 → 芦苇海</strong> → 务必在 <strong class="text-amber-700">16:15 左右从盆景滩乘车出沟口</strong>，回全季取包赶 16:45 接驳车。`
-      }
-    ];
-
-    window.selectYStep = function(idx) {
-      const buttons = document.querySelectorAll(".y-step-btn");
-      buttons.forEach((btn, i) => {
-        if (i === idx) {
-          btn.className = "y-step-btn text-left p-2.5 rounded-xl border border-emerald-500 bg-emerald-600 text-white transition-all shadow-xs";
-          btn.querySelector("div:first-child").className = "text-[11px] opacity-90 font-semibold";
-        } else {
-          btn.className = "y-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-all";
-          btn.querySelector("div:first-child").className = "text-[11px] text-slate-500 font-semibold";
-        }
+    function renderAlbumBookView() {
+      const allEntries = [];
+      TRIP_DAYS.forEach(day => {
+        day.stops.forEach(stop => {
+          const list = appState.photos[stop.id] || [];
+          list.forEach(photo => {
+            allEntries.push({ day, stop, photo });
+          });
+        });
       });
-      const detailBox = document.getElementById("y-route-detail");
-      if (detailBox && Y_ROUTE_DETAILS[idx]) {
-        detailBox.innerHTML = `
-          <div class="font-bold text-emerald-800 mb-1">${Y_ROUTE_DETAILS[idx].title}</div>
-          <p>${Y_ROUTE_DETAILS[idx].body}</p>
+
+      if (allEntries.length === 0) {
+        return `
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-amber-200/80 text-center space-y-3 shadow-xs">
+            <div class="text-4xl">📖</div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">我们的旅行记录簿相册还是空的</h2>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              走过每一个景点时，点击对应行程卡片里的「+ 上传照片」，照片会自动压缩并归档到这里，还可以写下两个人的打卡随笔。
+            </p>
+            <button
+              type="button"
+              onclick="selectDayTab('1')"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+            >
+              回到 Day 1 行程开始打卡
+            </button>
+          </div>
         `;
       }
-    };
 
-    function escapeForJsSingleQuote(str) {
-      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
-
-    function renderItinerary() {
-      const container = document.getElementById("itinerary-container");
-      const daysToRender = activeDayFilter === "all"
-        ? ITINERARY_DATA
-        : ITINERARY_DATA.filter(d => d.dayId === activeDayFilter);
-
-      container.innerHTML = daysToRender.map(day => {
-        const cardsHtml = day.items.map(item => {
-          const isCompleted = completedSet.has(item.id);
-          const badgeClass = getCategoryBadgeClass(item.category);
-          const safeAddr = escapeForJsSingleQuote(item.exactAddress);
-
-          // 硬时间卡点警告标签
-          const deadlineHtml = item.deadline
-            ? `<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-300 text-xs font-bold">
-                 <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                 </svg>
-                 <span>硬卡点：${item.deadline}</span>
-               </div>`
-            : "";
-
-          // 美食备选与点单提示手风琴（每项自带独立确切地址复制按钮）
-          const diningHtml = item.diningOptions && item.diningOptions.length > 0
-            ? `<div class="mt-3 pt-3 border-t border-slate-100">
-                 <button
-                   type="button"
-                   onclick="toggleDining('${item.id}')"
-                   class="tap-highlight-none w-full flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/80 text-emerald-900 text-xs sm:text-sm font-semibold transition-colors border border-emerald-200/80"
-                 >
-                   <span class="flex items-center gap-1.5">
-                     <span>🍽️ 美食备选 & 点单提示 (${item.diningOptions.length}项)</span>
-                   </span>
-                   <svg id="dining-icon-${item.id}" class="w-4 h-4 text-emerald-700 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                   </svg>
-                 </button>
-                 <div id="dining-panel-${item.id}" class="hidden mt-2 space-y-2">
-                   ${item.diningOptions.map(opt => {
-                     const safeOptAddr = escapeForJsSingleQuote(opt.address || item.exactAddress);
-                     return `
-                       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                         <div class="flex flex-wrap items-center justify-between gap-1.5">
-                           <span class="font-bold text-slate-900 text-xs sm:text-sm">${opt.name}</span>
-                           <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white text-emerald-700 border border-emerald-200">${opt.tag}</span>
-                         </div>
-                         <p class="text-xs text-slate-600 mt-1 leading-relaxed">${opt.desc}</p>
-                         ${opt.address ? `
-                           <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                             <span class="text-[11px] text-slate-700 font-medium break-all">📍 ${opt.address}</span>
-                             <button
-                               type="button"
-                               onclick="copyExactAddress('${safeOptAddr}', this)"
-                               class="tap-highlight-none shrink-0 px-2 py-1 rounded-md bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors"
-                             >
-                               复制地址
-                             </button>
-                           </div>
-                         ` : ""}
-                       </div>
-                     `;
-                   }).join("")}
-                 </div>
-               </div>`
-            : "";
-
-          return `
-            <article
-              id="card-${item.id}"
-              class="relative bg-white rounded-2xl p-4 sm:p-5 border transition-all duration-200 ${
-                isCompleted
-                  ? "border-slate-200 bg-slate-50/70 opacity-75"
-                  : "border-slate-200/90 shadow-xs hover:border-slate-300"
-              }"
+      return `
+        <section class="space-y-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-xs flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">📖 成都 · 九寨沟双人记录簿相册</h2>
+              <p class="text-xs text-slate-600 mt-0.5">已收录 ${allEntries.length} 张旅行照片 · 点击任意照片可编辑随笔或管理</p>
+            </div>
+            <button
+              type="button"
+              onclick="exportJournalJson()"
+              class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
             >
-              <!-- 顶部时间段 + 分类标签 + 打卡复选框 -->
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-bold tabular-nums">
-                    ${item.time}
-                  </span>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border ${badgeClass}">
-                    ${item.category}
-                  </span>
-                  ${deadlineHtml}
+              导出记录备份
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${allEntries.map(({ day, stop, photo }) => `
+              <div
+                onclick="openPhotoDetail('${stop.id}', '${photo.id}')"
+                class="bg-white rounded-2xl overflow-hidden border border-amber-200/80 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col"
+              >
+                <div class="aspect-[4/3] bg-slate-100 overflow-hidden">
+                  <img src="${photo.dataUrl}" alt="${stop.name}" class="w-full h-full object-cover" />
                 </div>
-
-                <!-- 已完成打卡按钮 -->
-                <button
-                  type="button"
-                  onclick="toggleComplete('${item.id}')"
-                  aria-label="标记为已完成"
-                  class="tap-highlight-none shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
-                    isCompleted
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
-                      : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"
-                  }"
-                >
-                  <span class="w-4 h-4 rounded flex items-center justify-center border ${
-                    isCompleted ? "bg-white text-emerald-600 border-white" : "border-slate-400"
-                  }">
-                    ${isCompleted ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
-                  </span>
-                  <span>${isCompleted ? "已完成" : "打卡"}</span>
-                </button>
-              </div>
-
-              <!-- 标题 -->
-              <h3 class="mt-3 text-base sm:text-lg font-bold leading-snug ${isCompleted ? "line-through text-slate-500" : "text-slate-900"}">
-                ${item.title}
-              </h3>
-
-              <!-- 精确打车街道地址专属药丸盒（点击文本或右侧按钮均可一键复制） -->
-              <div class="mt-2.5 bg-blue-50/70 border border-blue-200/90 rounded-xl p-2.5 sm:p-3 flex items-center justify-between gap-2.5">
-                <div
-                  onclick="copyExactAddress('${safeAddr}', this.nextElementSibling)"
-                  role="button"
-                  tabindex="0"
-                  title="点击复制精确地址"
-                  class="tap-highlight-none cursor-pointer flex items-start gap-2 min-w-0 flex-1"
-                >
-                  <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <div class="min-w-0">
-                    <span class="block text-[11px] font-bold text-blue-700 uppercase tracking-wide">打车导航精确地址</span>
-                    <span class="block text-xs sm:text-sm font-bold text-slate-900 mt-0.5 break-all leading-snug">
-                      ${item.exactAddress}
-                    </span>
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-amber-800">
+                      <span>${day.shortLabel} · ${day.dateLabel}</span>
+                      <span class="text-slate-400 font-normal">${photo.uploadedAt || ""}</span>
+                    </div>
+                    <div class="text-sm font-bold text-slate-900 mt-1">${stop.name}</div>
+                    <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">
+                      ${photo.caption ? `“${photo.caption}”` : "点击添加你们的打卡随笔..."}
+                    </p>
+                  </div>
+                  <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <span>记录人：${photo.by || "我们"}</span>
+                    <span class="text-sky-700 font-semibold">编辑随笔 →</span>
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onclick="copyExactAddress('${safeAddr}', this)"
-                  class="tap-highlight-none shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-blue-600 hover:text-white active:scale-95 text-blue-700 border border-blue-300 text-xs font-bold shadow-2xs transition-all"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  <span>复制精确地址</span>
-                </button>
               </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
 
-              <!-- 交通方式与耗时说明 -->
-              <div class="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 font-medium px-1">
-                <span class="text-slate-400">🚕</span>
-                <span>${item.transit}</span>
-              </div>
+    function renderMainView() {
+      const container = document.getElementById("main-content");
+      if (!container) return;
 
-              <!-- 详细说明与实用贴士 -->
-              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                ${item.notes}
-              </p>
+      const linkageInfo = resolveCurrentLocationLinkage();
+      const targetTab = appState.activeTab === "auto"
+        ? String(linkageInfo.day.dayId)
+        : appState.activeTab;
 
-              <!-- 展开餐饮备选 -->
-              ${diningHtml}
-            </article>
-          `;
-        }).join("");
+      if (targetTab === "album") {
+        container.innerHTML = renderAlbumBookView();
+      } else {
+        const dayObj = TRIP_DAYS.find(d => String(d.dayId) === targetTab) || TRIP_DAYS[0];
+        container.innerHTML = renderDaySection(dayObj, linkageInfo);
+      }
+    }
 
+    function renderAnchorsQuickList() {
+      const listEl = document.getElementById("anchor-quick-list");
+      if (!listEl) return;
+      listEl.innerHTML = CORE_ANCHORS.map(item => {
+        const safeA = escapeJsStr(item.address);
         return `
-          <section class="space-y-3.5">
-            <!-- 当日概览横幅 -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-bold">
-                    ${day.shortLabel} · ${day.dateLabel}
-                  </span>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">${day.themeTitle}</h2>
-                </div>
-              </div>
-              <p class="mt-2 text-xs sm:text-sm text-slate-700 font-medium">${day.summary}</p>
-              <div class="mt-2.5 flex items-start gap-1.5 text-xs text-amber-800 bg-amber-50/90 px-3 py-2 rounded-xl border border-amber-200/80">
-                <span class="shrink-0">💡</span>
-                <span>${day.weatherTip}</span>
-              </div>
+          <div class="bg-white p-2.5 rounded-xl border border-blue-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800">${item.label}</div>
+              <div class="text-xs text-slate-600 break-all mt-0.5">${item.address}</div>
             </div>
-
-            <!-- 如果是 Day 3，插入专属九寨沟 Y 字形交互动线模块 -->
-            ${day.hasYRouteGuide ? renderYRouteWidget() : ""}
-
-            <!-- 当日时间轴卡片列表 -->
-            <div class="space-y-3.5">
-              ${cardsHtml}
-            </div>
-          </section>
+            <button
+              type="button"
+              onclick="copyAddressText('${safeA}', this)"
+              class="tap-highlight-none shrink-0 px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 border border-blue-200 text-xs font-bold transition-colors"
+            >
+              复制地址
+            </button>
+          </div>
         `;
       }).join("");
     }
 
-    // =========================================================================
-    // 5. 交互事件处理
-    // =========================================================================
-    window.selectDayTab = function(dayId) {
-      activeDayFilter = dayId;
+    function renderAll() {
+      renderLocationHeader();
+      updateProgressSummary();
       renderTabs();
-      renderItinerary();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    window.toggleComplete = function(itemId) {
-      if (completedSet.has(itemId)) {
-        completedSet.delete(itemId);
-        showToast("已取消该项打卡");
-      } else {
-        completedSet.add(itemId);
-        showToast("太棒了！已标记为完成");
-      }
-      saveProgress();
-      updateProgressBar();
-      renderTabs();
-      renderItinerary();
-    };
-
-    window.toggleDining = function(itemId) {
-      const panel = document.getElementById(`dining-panel-${itemId}`);
-      const icon = document.getElementById(`dining-icon-${itemId}`);
-      if (!panel) return;
-      const isHidden = panel.classList.contains("hidden");
-      if (isHidden) {
-        panel.classList.remove("hidden");
-        if (icon) icon.classList.add("rotate-180");
-      } else {
-        panel.classList.add("hidden");
-        if (icon) icon.classList.remove("rotate-180");
-      }
-    };
-
-    // 弹窗开关控制
-    function setupModals() {
-      const anchorsModal = document.getElementById("anchors-modal");
-      const openAnchorsBtn = document.getElementById("open-anchors-btn");
-      const closeAnchorsBtn = document.getElementById("close-anchors-btn");
-      const modalBackdrop = document.getElementById("modal-backdrop");
-
-      openAnchorsBtn.addEventListener("click", () => {
-        anchorsModal.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
-      });
-
-      const closeAnchors = () => {
-        anchorsModal.classList.add("hidden");
-        document.body.style.overflow = "";
-      };
-      closeAnchorsBtn.addEventListener("click", closeAnchors);
-      modalBackdrop.addEventListener("click", closeAnchors);
-
-      // 重置进度确认框
-      const resetModal = document.getElementById("reset-modal");
-      const resetBtn = document.getElementById("reset-progress-btn");
-      const cancelResetBtn = document.getElementById("cancel-reset-btn");
-      const confirmResetBtn = document.getElementById("confirm-reset-btn");
-
-      resetBtn.addEventListener("click", () => {
-        if (completedSet.size === 0) {
-          showToast("当前还没有已打卡的项目哦");
-          return;
-        }
-        resetModal.classList.remove("hidden");
-      });
-
-      cancelResetBtn.addEventListener("click", () => {
-        resetModal.classList.add("hidden");
-      });
-
-      confirmResetBtn.addEventListener("click", () => {
-        completedSet.clear();
-        saveProgress();
-        updateProgressBar();
-        renderTabs();
-        renderItinerary();
-        resetModal.classList.add("hidden");
-        showToast("已清空所有打卡进度");
-      });
+      renderMainView();
+      updateRoleButtonsUI();
     }
 
-    // 初始化启动
+    // =========================================================================
+    // 9. 弹窗开关与页面初始化
+    // =========================================================================
+    window.openModal = function(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) {
+        el.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+    };
+
+    window.closeModal = function(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) {
+        el.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    };
+
     document.addEventListener("DOMContentLoaded", () => {
-      loadProgress();
-      updateProgressBar();
-      renderTabs();
-      renderItinerary();
-      setupModals();
+      loadAppState();
+      renderAnchorsQuickList();
+      renderAll();
     });
   </script>
 </body>
